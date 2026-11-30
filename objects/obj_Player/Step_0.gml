@@ -689,13 +689,27 @@ if(global.pauseState == PauseState.None)
 #region Power Grip Logic
 
 	#region Grip Collision
-
-	if(item[Item.PowerGrip] && (state == State.Jump || state == State.Somersault) && !grounded && velY >= 0 && move2 == dir && dir != 0 && self.entity_place_meeting(move2,0))
+	
+	var _gripCol = 0;
+	if(item[Item.PowerGrip])
 	{
-		if(!self.entity_place_collide(0,-4) && ((state == State.Jump && !self.entity_place_collide(0,3)) || (state == State.Somersault && !self.entity_place_collide(0,12))) && self.CanChangeMask(mask_Player_Grip))
+		if((state == State.Jump || state == State.Somersault) &&
+			!grounded && velY >= 0 && move2 == dir && dir != 0 && self.entity_place_collide(move2,0))
+		{
+			_gripCol = move2;
+		}
+		if(state == State.Grapple && instance_exists(grapple) && grapple.grappleState == GrappleState.Zip &&
+			grappleDist <= grappleMinDist+2 && abs(grapAngle) < 112.5 && abs(grapAngle) > 67.5 && self.entity_place_collide(sign(grapple.x-x),0))
+		{
+			_gripCol = sign(grapple.x-x);
+		}
+	}
+	if(_gripCol != 0)
+	{
+		if(!self.entity_place_collide(0,-4) && ((mask_index == mask_Player_Jump && !self.entity_place_collide(0,3)) || (mask_index == mask_Player_Somersault && !self.entity_place_collide(0,12))) && self.CanChangeMask(mask_Player_Grip))
 		{
 			var canGrip = false;
-			var num = instance_place_list(x+move2,y,solids,blockList,true);
+			var num = instance_place_list(x+_gripCol,y,solids,blockList,true);
 			if(num > 0)
 			{
 				for(var i = 0; i < num; i++)
@@ -719,31 +733,36 @@ if(global.pauseState == PauseState.None)
 			}
 			var lCheck = x,
 				rCheck = self.bb_right(x)+1 + 1;
-			if(move2 == -1)
+			if(_gripCol == -1)
 			{
 				lCheck = self.bb_left(x)-1;
 				rCheck = x;
 			}
 			var bTopNew = y - sprite_get_yoffset(mask_Player_Grip);
-			var bTopDiff = abs(self.bb_top(y) - bTopNew);
+			var bTopDiff = abs(y - bTopNew);
+			var bTop = self.bb_top(y);
+			if(state == State.Grapple)
+			{
+				bTop = y;
+			}
 			
 			if(canGrip && 
-				self.entity_collision_rectangle(lCheck, bTopNew, rCheck, self.bb_top(y)+1+ceil(velY)) &&
+				self.entity_collision_rectangle(lCheck, bTopNew, rCheck, bTop+1+ceil(velY)) &&
 				!self.entity_collision_rectangle(lCheck, bTopNew-3, rCheck, bTopNew-1))
 			{
 				var slopeLX = self.bb_right(x) + 1,
-					slopeLY = self.bb_top(y),
+					slopeLY = y,
 					slopeRX = self.bb_right(x)+8 + 1,
-					slopeRY = self.bb_top(y)-8;
-				if(move2 == -1)
+					slopeRY = y-8;
+				if(_gripCol == -1)
 				{
 					slopeLX = self.bb_left(x)-8;
-					slopeLY = self.bb_top(y)-8;
+					slopeLY = y-8;
 					slopeRX = self.bb_left(x);
-					slopeRY = self.bb_top(y);
+					slopeRY = y;
 				}
 				var slopeOffset = 0;
-				while(self.entity_collision_rectangle(lCheck, self.bb_top(y)-1+slopeOffset, rCheck, self.bb_top(y)+slopeOffset) && slopeOffset >= -bTopDiff)
+				while(self.entity_collision_rectangle(lCheck, y-1+slopeOffset, rCheck, y+slopeOffset) && slopeOffset >= -bTopDiff)
 				{
 					slopeOffset -= 1;
 				}
@@ -758,8 +777,13 @@ if(global.pauseState == PauseState.None)
 					jump = 0;
 					fVelY = 0;
 					velY = 0;
-					dir = move2;
+					dir = _gripCol;
 					grippedDir = dir;
+					if(state == State.Grapple)
+					{
+						aimAngle = 0;
+						aimFrame = 0;
+					}
 					
 					self.ChangeState(State.Grip, AnimState.Grip, MoveState.Custom, mask_Player_Grip, false);
 					with(obj_Camera)
@@ -2230,6 +2254,8 @@ if(global.pauseState == PauseState.None)
 			#region Zipping
 			velX = (velX > 0) ? max(velX-fFrict/2,0) : min(velX+fFrict/2,0);
 			velY = (velY > 0) ? max(velY-fFrict/2,0) : min(velY+fFrict/2,0);
+			
+			dir = sign(grapple.x-x);
 			
 			var _rlSpd = grappleZipReelSpd*_lmult,
 				_rlSpd2 = grappleReelSpd*_lmult,
@@ -5325,6 +5351,14 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 	if(animState == AnimState.Grapple || animState == AnimState.GravGrapple)
 	{
 		aimFrameTarget = 4;
+		if(animState == AnimState.Grapple && dir == -sign(grapAngle))
+		{
+			if(abs(grapAngle) > 45 && self.entity_place_collide(0, 4))
+			{
+				aimFrameTarget = 4 - scr_round(abs(grapAngle)/22.5);
+			}
+		}
+		
 		aimSpeed = 1;
 		if(abs(aimFrameTarget-aimFrame) <= 3)
 		{
@@ -7450,7 +7484,7 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 					}
 					#endregion
 				}
-				else if(aimFrame != aimFrameTarget)
+				else if(aimFrame != 4) //if(aimFrame != aimFrameTarget)
 				{
 					torsoR = sprt_Player_JumpAimRight;
 					torsoL = sprt_Player_JumpAimLeft;
@@ -7459,9 +7493,17 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 					legs = sprt_Player_JumpAimLeg;
 					legFrame = frame[Frame.JAim];
 					
-					var aimF = scr_round(aimFrame)-aimFrameTarget;
-					var gRot = _grapAngle + abs(aimF)*22.5*fDir;
-					rotation = scr_round(gRot/2.8125)*2.8125;
+					if(aimFrame != aimFrameTarget)
+					{
+						var aimF = scr_round(aimFrame)-4;//aimFrameTarget;
+						var gRot = _grapAngle + abs(aimF)*22.5*fDir;
+						rotation = scr_round(gRot/2.8125)*2.8125;
+					}
+					else
+					{
+						self.IncrFrameToDest(Frame.JAim, 3, 1 / _liqMult);
+					}
+					frame[Frame.GrappleLeg_Reel] = 2;
 					
 					self.SetArmPosJump();
 					var _armDir = point_direction(0,0,armOffsetX,armOffsetY),
@@ -7470,6 +7512,8 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 				}
 	            else
 	            {
+					frame[Frame.JAim] = 6;
+					
 					var _velDir = point_direction(0,0,velX,velY),
 						_velDist = point_distance(0,0,velX,velY);
 					var _relVelX = lengthdir_x(_velDist, _velDir - _grapAngle);

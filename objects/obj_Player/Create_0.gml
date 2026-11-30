@@ -980,6 +980,7 @@ morphNum = 0;
 aimFrame = 0;
 aimSnap = 0;
 aimAnimTweak = 0;
+finalArmFrame = 4;
 
 transFrame = 0;
 runToStandFrame[1] = 0;
@@ -1028,7 +1029,6 @@ recoilCounter = 0;
 drawMissileArm = false;
 missileArmFrame = 0;
 armDir = 1;
-finalArmFrame = 0;
 
 shotOffsetX = 0;
 shotOffsetY = 0;
