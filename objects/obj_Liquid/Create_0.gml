@@ -685,9 +685,9 @@ function Bubble(_liq, _x, _y, _velX, _velY) constructor
 			sprIndex = scr_ConvertToAcidSprite(spriteIndex);
 		}
 		
-		gpu_set_blendmode(bm_add);
+		bm_set(bm_add);
 		draw_sprite_ext(sprIndex,index,posX,posY,scale,scale,0,c_white,fAlpha);
-		gpu_set_blendmode(bm_normal);
+		bm_reset();
 	}
 }
 

@@ -31,7 +31,7 @@ Interact = function()
 		{
 			map.stationUsed = true;
 			map.updateSurf = true;
-			obj_PauseMenu.isPaused = true;
+			obj_UI_PauseMenu.isPaused = true;
 		}
 	}
 }

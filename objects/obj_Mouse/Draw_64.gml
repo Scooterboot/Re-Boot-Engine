@@ -55,10 +55,10 @@ else
 	surface_reset_target();
 	
 	surface_set_target(obj_Display.surfUI);
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	gpu_set_colorwriteenable(1,1,1,0);
 	draw_surface_ext(mouseGlowSurf,xx,yy,1,1,0,c_white,image_alpha);
 	gpu_set_colorwriteenable(1,1,1,1);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 	surface_reset_target();
 }

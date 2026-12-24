@@ -23,7 +23,7 @@
 //
 //This draw call will only blend the sprite red when this macro is set to `true`. In-line sprites
 //will always be alpha blended.
-#macro SCRIBBLEJR_COLOR_BLEND_SPRITES  false
+#macro SCRIBBLEJR_COLOR_BLEND_SPRITES  true//false
 
 //Whether to give in-line sprites drop shadows in approximately the same fashion as SDF drop
 //shadows. Sprite drop shadows will not respect the "softness" setting that is available for SDF

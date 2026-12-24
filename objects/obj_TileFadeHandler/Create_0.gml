@@ -8,10 +8,9 @@ for(var i = 0; i < array_length(tileLayers); i++)
 
 var appWidth = surface_get_width(application_surface),
 	appHeight = surface_get_height(application_surface);
-fadeTileSurface = surface_create(appWidth,appHeight);
-fadeTileSurfaceTemp = surface_create(appWidth,appHeight);
-alphaMask = surface_create(appWidth,appHeight);
-
+fadeTileSurface = noone;
+fadeTileSurfaceTemp = noone;
+alphaMask = noone;
 
 #region redraw_fade_layer()
 function redraw_fade_layer()
@@ -57,6 +56,3 @@ function redraw_alpha()
 	surface_reset_target();
 }
 #endregion
-
-redraw_fade_layer();
-redraw_alpha();

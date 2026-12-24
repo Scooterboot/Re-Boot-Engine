@@ -34,7 +34,8 @@ function scr_MainInitialize()
 	instance_create_depth(0,0,dpth+5,obj_UI_Controller);
 	
 	instance_create_depth(0,0,dpth+4,obj_UI_MainMenu);
-	instance_create_depth(0,0,dpth+4,obj_PauseMenu);//obj_UI_PauseMenu);
+	//instance_create_depth(0,0,dpth+4,obj_PauseMenu);
+	instance_create_depth(0,0,dpth+4,obj_UI_PauseMenu);
 	
 	instance_create_depth(0,0,dpth+6,obj_UI_RadialMenu);
 	instance_create_depth(0,0,dpth+7,obj_UI_HUD);
@@ -57,4 +58,6 @@ function scr_MainInitialize()
 	#macro ColType_ScrewBlock [obj_ShotBlock, obj_BombBlock, obj_ScrewBlock]
 	
 	chameleon_init();
+	
+	bm_reset();
 }

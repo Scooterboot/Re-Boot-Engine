@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"BentoUI_InvItemButton",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"BentoUI_InvItemButton",
+  "parent":{
+    "name":"BentoStructs",
+    "path":"folders/Scripts/UI/BentoStructs.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -7,7 +7,7 @@ if(!surface_exists(surf))
 {
 	surf = surface_create(cw*2,ch*2);
 }
-else
+if(surface_exists(surf))
 {
 	surface_set_target(surf);
 	
@@ -62,9 +62,9 @@ else
 	draw_set_alpha(0.5);
 	draw_ellipse(x-animW,y-animH-8,x+animW,y+animH-8,false);
 	
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	draw_ellipse_color(x-animW,y-animH-8,x+animW,y+animH-8,col,c_black,false);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 	
 	var sAlpha = 0;
 	if(animCounter < animCounterMax)

@@ -414,49 +414,6 @@ if(global.pauseState == PauseState.None)
 		InitControlVars("player");
 	}
 	
-	#region Appearance Fanfare Anim & Save Anim
-	if(introAnimState == 0)
-	{
-		if(introAnimCounter == 0)
-		{
-			obj_Audio.playIntroFanfare = true;
-		}
-		introAnimCounter++;
-		if(introAnimCounter > 15)
-		{
-			introAnimState = 1;
-			introAnimCounter = 0;
-		}
-	}
-	else if(introAnimState == 1)
-	{
-		if(introAnimCounter > 330)
-		{
-			introAnimState = -1;
-		}
-		else
-		{
-			introAnimCounter++;
-		}
-		
-		if(global.control[INPUT_VERB.Start])
-		{
-			introAnimState = -1;
-			introAnimCounter = 0;
-			obj_Audio.skipIntroFanfare = true;
-		}
-	}
-	else
-	{
-		introAnimCounter = 0;
-	}
-	
-	if(saveAnimCounter > 0)
-	{
-		saveAnimCounter--;
-	}
-	#endregion
-	
 	immune = false;
 	
 	lowEnergyThresh = self.GetLowEnergyThreshold();
@@ -1585,7 +1542,7 @@ if(global.pauseState == PauseState.None)
 	}
 	
 	var isJumping = (cJump && dir != 0 && state != State.Spark && state != State.BallSpark && 
-	state != State.Hurt && (!self.SpiderActive() || !sparkCancelSpiderJumpTweak) && (state != State.Grapple || grapWJCounter > 0)) && 
+	state != State.Hurt && (!self.SpiderActive() || !sparkCancelSpiderJumpTweak) && (state != State.Grapple || grapWJCounter > 0)) && state != State.GravGrapple && 
 	(state != State.Morph || (!self.entity_place_collide(0,1) && !self.entity_place_collide(0,-1)) || (!self.entity_place_collide(0,1) ^^ !self.entity_place_collide(0,-1)) || self.entity_place_collide(0,0));
 	if(isJumping)
 	{
@@ -2255,7 +2212,10 @@ if(global.pauseState == PauseState.None)
 			velX = (velX > 0) ? max(velX-fFrict/2,0) : min(velX+fFrict/2,0);
 			velY = (velY > 0) ? max(velY-fFrict/2,0) : min(velY+fFrict/2,0);
 			
-			dir = sign(grapple.x-x);
+			if(sign(grapple.x-x) != 0)
+			{
+				dir = sign(grapple.x-x);
+			}
 			
 			var _rlSpd = grappleZipReelSpd*_lmult,
 				_rlSpd2 = grappleReelSpd*_lmult,
@@ -5303,6 +5263,50 @@ if(global.pauseState == PauseState.None)
 #region --- Animations & Misc FX ---
 if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && global.pauseState == PauseState.XRay) || global.pauseState == PauseState.RoomTrans)
 {
+	#region Appearance Fanfare Anim & Save Anim
+	if(introAnimState == 0)
+	{
+		if(introAnimCounter == 0)
+		{
+			obj_Audio.playIntroFanfare = true;
+		}
+		introAnimCounter++;
+		if(introAnimCounter > 15)
+		{
+			introAnimState = 1;
+			introAnimCounter = 0;
+		}
+	}
+	else if(introAnimState == 1)
+	{
+		if(introAnimCounter > 330)
+		{
+			introAnimState = -1;
+		}
+		else
+		{
+			introAnimCounter++;
+		}
+		
+		if(global.controlPressed[INPUT_VERB.Start])
+		{
+			introAnimState = -1;
+			introAnimCounter = 0;
+			obj_Audio.skipIntroFanfare = true;
+			global.controlPressed[INPUT_VERB.Start] = false;
+		}
+	}
+	else
+	{
+		introAnimCounter = 0;
+	}
+	
+	if(saveAnimCounter > 0)
+	{
+		saveAnimCounter--;
+	}
+	#endregion
+	
 	if(self.VisorSelected(Visor.XRay) && global.pauseState == PauseState.XRay)
 	{
 		aimAngle = 0;
@@ -5351,11 +5355,15 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 	if(animState == AnimState.Grapple || animState == AnimState.GravGrapple)
 	{
 		aimFrameTarget = 4;
-		if(animState == AnimState.Grapple && dir == -sign(grapAngle))
+		if(animState == AnimState.Grapple && abs(grapAngle) > 45 && self.entity_place_collide(0, 4))
 		{
-			if(abs(grapAngle) > 45 && self.entity_place_collide(0, 4))
+			if(dir == -sign(grapAngle))
 			{
 				aimFrameTarget = 4 - scr_round(abs(grapAngle)/22.5);
+			}
+			else if(sign(grapAngle) != 0)
+			{
+				dir = -sign(grapAngle);
 			}
 		}
 		
@@ -5454,7 +5462,7 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 			fDir = 1;*/
 		// ---
 	}
-	else if(abs(dirFrameF) < 4 && animState != AnimState.Somersault && animState != AnimState.Morph && animState != AnimState.Grip && (animState != AnimState.Spark || shineRestart) && animState != AnimState.Grapple && animState != AnimState.GravGrapple && animState != AnimState.Dodge)
+	else if(abs(dirFrameF) < 4 && animState != AnimState.Somersault && animState != AnimState.Morph && animState != AnimState.Grip && (animState != AnimState.Spark || shineRestart) && animState != AnimState.Dodge)
 	{
 		#region Turn anim
 		
@@ -5543,6 +5551,17 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 			}
 			bodyFrame = 3 + dirFrameF;
 			legFrame = 3 + dirFrameF;
+			
+			if((animState == AnimState.Grapple || animState == AnimState.GravGrapple) && instance_exists(grapple))
+			{
+				var _grapAngle = gravGrapAngle;
+				if(animState == AnimState.Grapple && instance_exists(grapple))
+				{
+					_grapAngle = point_direction(position.X, position.Y, grapple.x, grapple.y) - 90;
+				}
+				var gRot = _grapAngle - (point_direction(0,0,armOffsetX,armOffsetY)-90);
+				rotation = scr_round(gRot/2.8125)*2.8125;
+			}
 		}
 		
 		#endregion
@@ -7107,7 +7126,7 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 							torsoR = sprt_Player_SparkVRight;
 							torsoL = sprt_Player_SparkVLeft;
 							bodyFrame = frame[Frame.Dodge]-_fNum;
-							self.SetArmPosSpark(rotation);
+							self.SetArmPosSpark();
 							
 							frameCounter[Frame.Dodge] += 1;
 							if(!roomTrans || frameCounter[Frame.Dodge] > 4)
@@ -7234,7 +7253,7 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 						torsoL = sprt_Player_SparkVLeft;
 						bodyFrame = frame[Frame.SparkV];
 						
-						self.SetArmPosSpark(0);
+						self.SetArmPosSpark();
 					}
 					else if(self.SparkDir_VertDown())
 					{
@@ -7275,7 +7294,7 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 							rotation = shineDownRot;
 							sprtOffsetY = 8;
 							
-							self.SetArmPosSpark(shineDownRot);
+							self.SetArmPosSpark();
 						}
 					}
 					else
@@ -7401,9 +7420,6 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 							rotation = _rot;
 							
 							self.ArmPos(2*dir,9);
-							var _armDir = point_direction(0,0,armOffsetX,armOffsetY),
-								_armDist = point_distance(0,0,armOffsetX,armOffsetY);
-							self.ArmPos(lengthdir_x(_armDist, _armDir + rotation),lengthdir_y(_armDist, _armDir + rotation));
 						}
 						else
 						{
@@ -7412,7 +7428,7 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 							bodyFrame = frame[Frame.SparkV]-1;
 							rotation = _rot;
 							
-							self.SetArmPosSpark(rotation);
+							self.SetArmPosSpark();
 						}
 						
 						if(frame[Frame.SparkV] < 2)
@@ -7484,7 +7500,7 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 					}
 					#endregion
 				}
-				else if(aimFrame != 4) //if(aimFrame != aimFrameTarget)
+				else if(aimFrame != 4)
 				{
 					torsoR = sprt_Player_JumpAimRight;
 					torsoL = sprt_Player_JumpAimLeft;
@@ -7493,10 +7509,11 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 					legs = sprt_Player_JumpAimLeg;
 					legFrame = frame[Frame.JAim];
 					
+					self.SetArmPosJump();
+					
 					if(aimFrame != aimFrameTarget)
 					{
-						var aimF = scr_round(aimFrame)-4;//aimFrameTarget;
-						var gRot = _grapAngle + abs(aimF)*22.5*fDir;
+						var gRot = _grapAngle - (point_direction(0,0,armOffsetX,armOffsetY)-90);
 						rotation = scr_round(gRot/2.8125)*2.8125;
 					}
 					else
@@ -7504,11 +7521,6 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 						self.IncrFrameToDest(Frame.JAim, 3, 1 / _liqMult);
 					}
 					frame[Frame.GrappleLeg_Reel] = 2;
-					
-					self.SetArmPosJump();
-					var _armDir = point_direction(0,0,armOffsetX,armOffsetY),
-						_armDist = point_distance(0,0,armOffsetX,armOffsetY);
-					self.ArmPos(lengthdir_x(_armDist, _armDir + rotation),lengthdir_y(_armDist, _armDir + rotation));
 				}
 	            else
 	            {
@@ -7521,7 +7533,7 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 	                torsoR = sprt_Player_GrappleRight;
 	                torsoL = sprt_Player_GrappleLeft;
 					rotation = scr_round(_grapAngle/2.8125)*2.8125;
-					self.ArmPos(lengthdir_x(31, rotation + 90),lengthdir_y(31, rotation + 90));
+					self.ArmPos(0, -31);
 					
 					if(speedBoost)
 					{
@@ -7602,7 +7614,7 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 				}
 				frame[Frame.Somersault] = 2 + _somerFrame;
 				
-	            if(aimFrame != aimFrameTarget)
+	            if(aimFrame != 4)
 				{
 					torsoR = sprt_Player_JumpAimRight;
 					torsoL = sprt_Player_JumpAimLeft;
@@ -7611,21 +7623,24 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 					legs = sprt_Player_JumpAimLeg;
 					legFrame = frame[Frame.JAim];
 					
-					var aimF = scr_round(aimFrame)-aimFrameTarget;
-					var gRot = _grapAngle + abs(aimF)*22.5*fDir;
-					rotation = scr_round(gRot/2.8125)*2.8125;
-					
 					self.SetArmPosJump();
-					var armR = point_direction(0,0,armOffsetX,armOffsetY),
-						armL = point_distance(0,0,armOffsetX,armOffsetY);
 					
-					self.ArmPos(lengthdir_x(armL,armR+rotation),lengthdir_y(armL,armR+rotation));
-					
+					if(aimFrame != aimFrameTarget)
+					{
+						var gRot = _grapAngle - (point_direction(0,0,armOffsetX,armOffsetY)-90);
+						rotation = scr_round(gRot/2.8125)*2.8125;
+					}
+					else
+					{
+						self.IncrFrameToDest(Frame.JAim, 3, 1 / _liqMult);
+					}
 					frame[Frame.GrappleBody] = 0;
-					frame[Frame.GrappleLeg_Reel] = 0;
+					frame[Frame.GrappleLeg_Reel] = 2;
 				}
 	            else
 	            {
+					frame[Frame.JAim] = 6;
+					
 					var _velDir = point_direction(0,0,velX,velY),
 						_velDist = point_distance(0,0,velX,velY);
 					var _relVelX = lengthdir_x(_velDist, _velDir - _grapAngle),
@@ -7657,7 +7672,7 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 					legFrame = frame[Frame.GrappleLeg_Reel]+3;
 					
 	                rotation = scr_round(_grapAngle/2.8125)*2.8125;
-	                self.ArmPos(lengthdir_x(31, rotation + 90),lengthdir_y(31, rotation + 90));
+					self.ArmPos(0, -31);
 				}
 				break;
 			}

@@ -1,10 +1,15 @@
 /// @description Camera movement
+var _pflag = (global.pauseState == PauseState.None || global.pauseState == PauseState.RoomTrans || global.pauseState == PauseState.XRay);
+if(_pflag)
+{
+	pauseFlag = false;
+}
 
-if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || global.pauseState == PauseState.RoomTrans || global.pauseState == PauseState.XRay))
+if(instance_exists(obj_Player) && !pauseFlag)
 {
 	var player = obj_Player;
-	var xx = x + (camWidth()/2),
-		yy = y + (camHeight()/2);
+	var xx = x + (self.camWidth()/2),
+		yy = y + (self.camHeight()/2);
 	
 	var xsp = player.x - player.xprevious,
 		ysp = player.y - player.yprevious;
@@ -363,11 +368,11 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 				{
 					var col = colList[| i];
 					var wDiff = 0;
-					var resWidth = camWidth();
+					var resWidth = self.camWidth();
 					if(col.object_index == obj_CamTile_NonWScreen || object_is_ancestor(col.object_index,obj_CamTile_NonWScreen))
 					{
-						wDiff = abs(camWidth() - camWidth_NonWide())/2;
-						resWidth = camWidth_NonWide();
+						wDiff = abs(self.camWidth() - self.camWidth_NonWide())/2;
+						resWidth = self.camWidth_NonWide();
 					}
 					if(instance_exists(col) && col.active && col.facing == CamTileFacing.Right)
 					{
@@ -400,11 +405,11 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 					if(instance_exists(colX))
 					{
 						var wDiff = 0;
-						var resWidth = camWidth();
+						var resWidth = self.camWidth();
 						if(colX.object_index == obj_CamTile_NonWScreen || object_is_ancestor(colX.object_index,obj_CamTile_NonWScreen))
 						{
-							wDiff = abs(camWidth() - camWidth_NonWide())/2;
-							resWidth = camWidth_NonWide();
+							wDiff = abs(self.camWidth() - self.camWidth_NonWide())/2;
+							resWidth = self.camWidth_NonWide();
 						}
 						if ((fVelX < 0 && colX.active && colX.facing == CamTileFacing.Right) ||
 							(fVelX > 0 && colX.active && colX.facing == CamTileFacing.Left))
@@ -418,7 +423,7 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 								x = scr_ceil(x);
 							}
 							var xnum = abs(fVelX)+2;
-							while(!collision_rectangle(x+wDiff+sign(fVelX),y,x+wDiff+sign(fVelX)+resWidth,y+camHeight(),colX,false,true) && xnum > 0)
+							while(!collision_rectangle(x+wDiff+sign(fVelX),y,x+wDiff+sign(fVelX)+resWidth,y+self.camHeight(),colX,false,true) && xnum > 0)
 							{
 								x += sign(fVelX);
 								xnum--;
@@ -433,7 +438,7 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 			_num = camera_collide(0,0,colList,1);
 			if(_num > 0)
 			{
-				var colX = x+camWidth();
+				var colX = x+self.camWidth();
 				var colR = noone;
 				for(var i = 0; i < _num; i++)
 				{
@@ -467,7 +472,7 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 					var lX = colL.x+16,
 						rX = colR.x-16,
 						midX = lX + (rX-lX)/2,
-						cenX = x+(camWidth()/2);
+						cenX = x+(self.camWidth()/2);
 					
 					fVelX = clamp(midX - cenX, min(playerX-prevPlayerX, -1), max(playerX-prevPlayerX, 1));
 					if(camSnap)
@@ -479,9 +484,9 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 				ds_list_clear(colList);
 			}
 	
-			if(x >= 0 && x <= room_width-camWidth())
+			if(x >= 0 && x <= room_width-self.camWidth())
 			{
-				x += clamp(fVelX, -x, room_width-camWidth()-x);
+				x += clamp(fVelX, -x, room_width-self.camWidth()-x);
 			}
 			else
 			{
@@ -489,7 +494,7 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 				{
 					fVelX = max(5+abs(playerX-prevPlayerX) + velX,5);
 				}
-				if(x > room_width-camWidth())
+				if(x > room_width-self.camWidth())
 				{
 					fVelX = min(-(5+abs(playerX-prevPlayerX)) + velX,-5);
 				}
@@ -536,10 +541,10 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 					}
 					else if(instance_exists(col) && col.active && col.facing == CamTileFacing.Up)
 					{
-						fVelY = max(col.y-16 - (y+camHeight()), min(playerY-prevPlayerY, -1));
+						fVelY = max(col.y-16 - (y+self.camHeight()), min(playerY-prevPlayerY, -1));
 						if(camSnap)
 						{
-							fVelY = col.y-16 - (y+camHeight());
+							fVelY = col.y-16 - (y+self.camHeight());
 						}
 						break;
 					}
@@ -556,11 +561,11 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 					if(instance_exists(colY))
 					{
 						var wDiff = 0;
-						var resWidth = camWidth();
+						var resWidth = self.camWidth();
 						if(colY.object_index == obj_CamTile_NonWScreen || object_is_ancestor(colY.object_index,obj_CamTile_NonWScreen))
 						{
-							wDiff = abs(camWidth() - camWidth_NonWide())/2;
-							resWidth = camWidth_NonWide();
+							wDiff = abs(self.camWidth() - self.camWidth_NonWide())/2;
+							resWidth = self.camWidth_NonWide();
 						}
 						if ((fVelY < 0 && colY.active && colY.facing == CamTileFacing.Down) ||
 							(fVelY > 0 && colY.active && colY.facing == CamTileFacing.Up))
@@ -574,7 +579,7 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 								y = scr_ceil(y);
 							}
 							var ynum = abs(fVelY)+2;
-							while(!collision_rectangle(x+wDiff,y+sign(fVelY),x+wDiff+resWidth,y+sign(fVelY)+camHeight(),colY,false,true) && ynum > 0)
+							while(!collision_rectangle(x+wDiff,y+sign(fVelY),x+wDiff+resWidth,y+sign(fVelY)+self.camHeight(),colY,false,true) && ynum > 0)
 							{
 								y += sign(fVelY);
 								ynum--;
@@ -589,7 +594,7 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 			_num = camera_collide(0,0,colList,,1);
 			if(_num > 0)
 			{
-				var colY = y+camHeight();
+				var colY = y+self.camHeight();
 				var colB = noone;
 				for(var i = 0; i < _num; i++)
 				{
@@ -623,7 +628,7 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 					var tY = colT.y+16,
 						bY = colB.y-16,
 						midY = tY + (bY-tY)/2,
-						cenY = y+(camHeight()/2);
+						cenY = y+(self.camHeight()/2);
 					
 					fVelY = clamp(midY - cenY, min(playerY-prevPlayerY, -1), max(playerY-prevPlayerY, 1));
 					if(camSnap)
@@ -635,9 +640,9 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 				ds_list_clear(colList);
 			}
 	
-			if(y >= 0 && y <= room_height-camHeight())
+			if(y >= 0 && y <= room_height-self.camHeight())
 			{
-				y += clamp(fVelY, -y, room_height-camHeight()-y);
+				y += clamp(fVelY, -y, room_height-self.camHeight()-y);
 			}
 			else
 			{
@@ -645,7 +650,7 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 				{
 					fVelY = 1+abs(playerY-prevPlayerY);
 				}
-				if(y > room_height-camHeight())
+				if(y > room_height-self.camHeight())
 				{
 					fVelY = -(1+abs(playerY-prevPlayerY));
 				}
@@ -660,19 +665,24 @@ if(instance_exists(obj_Player) && (global.pauseState == PauseState.None || globa
 	prevPlayerY = playerY;
 }
 
+if(!_pflag)
+{
+	pauseFlag = true;
+}
+
 if(clampCam)
 {
-	x = clamp(x,0,room_width-camWidth());
-	y = clamp(y,0,room_height-camHeight());
+	x = clamp(x,0,room_width-self.camWidth());
+	y = clamp(y,0,room_height-self.camHeight());
 	clampCam = false;
 }
-if(room_width < camWidth())
+if(room_width < self.camWidth())
 {
-	x = (room_width-camWidth())/2;
+	x = (room_width-self.camWidth())/2;
 }
-if(room_height < camHeight())
+if(room_height < self.camHeight())
 {
-	y = (room_height-camHeight())/2;
+	y = (room_height-self.camHeight())/2;
 }
 
 var shakeX = 0,

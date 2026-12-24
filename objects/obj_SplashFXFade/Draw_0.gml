@@ -2,7 +2,7 @@
 
 if(additive)
 {
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 }
 draw_self();
-gpu_set_blendmode(bm_normal);
+bm_reset();

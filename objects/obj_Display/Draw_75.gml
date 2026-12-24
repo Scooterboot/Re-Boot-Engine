@@ -9,6 +9,10 @@ var screenX = scr_round(global.screenX),
 gpu_set_texfilter(false);
 draw_clear_alpha(c_black,0);
 
+if(!surface_exists(finalAppSurf))
+{
+	finalAppSurf = surface_create(screenW,screenH);
+}
 if(surface_exists(finalAppSurf))
 {
 	surface_resize(finalAppSurf,screenW,screenH);
@@ -18,9 +22,9 @@ if(surface_exists(finalAppSurf))
 	draw_surface_ext(application_surface,0,0,screenScale/global.zoomScale,screenScale/global.zoomScale,0,c_white,1);
 	gpu_set_blendenable(true);
 	
-	gpu_set_blendmode_ext(bm_one, bm_inv_src_alpha);
+	bm_set_UIBlend2();
 	draw_surface_ext(surfUI,0,0,screenScale,screenScale,0,c_white,1);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 	
 	surface_reset_target();
 	
@@ -28,11 +32,6 @@ if(surface_exists(finalAppSurf))
 	draw_surface_ext(finalAppSurf,screenX,screenY,1,1,0,c_white,1);
 	gpu_set_blendenable(true);
 }
-else
-{
-	finalAppSurf = surface_create(screenW,screenH);
-}
-
 
 if(keyboard_check_pressed(vk_f12))
 {

@@ -1,6 +1,6 @@
 
 surface_set_target(obj_Display.surfUI);
-bm_set_one();
+bm_set_UIBlend1();
 
 if(debug == 1)
 {

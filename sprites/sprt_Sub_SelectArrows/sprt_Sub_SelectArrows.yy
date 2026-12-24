@@ -32,8 +32,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"PauseMenu",
-    "path":"folders/Sprites/UI/PauseMenu.yy",
+    "name":"old",
+    "path":"folders/Sprites/UI/PauseMenu/old.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

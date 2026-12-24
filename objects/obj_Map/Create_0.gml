@@ -80,7 +80,7 @@ function AreaMap(_mapSprite, _name) constructor
 	visited = false;
 	stationUsed = false;
 	
-	surf = surface_create(sprtW, sprtH);
+	surf = noone;
 	updateSurf = true;
 	
 	function IconsConvertSpritesToStrings()

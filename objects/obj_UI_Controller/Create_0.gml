@@ -1,7 +1,22 @@
 /// @description 
 
+enum UI_GamepadIconStyle
+{
+	Auto,
+	Switch,
+	XBox,
+	PlayStation,
+	Generic
+}
+global.gamepadIconStyle = UI_GamepadIconStyle.Auto;
+global.gamepadType = InputPlayerGetGamepadType();
+global.bentoInputMode = BENTO_MODE_UNKNOWN;
+global.updateText = true;
+
 usingMouse = false;
-bentoInputMode = BENTO_MODE_UNKNOWN;
+prevDevice = InputPlayerGetDevice();
+
+BentoInputConfigureRetrigger(30,5,10,3);
 
 buttonIconKey = array_create(INPUT_VERB._Length);
 
@@ -88,7 +103,7 @@ function GetButtonIcons()
 				
 				// TODO: Maybe don't directly combine the mouse icon
 				//		 and instead do something more dynamic?
-				if(InputPlayerGetDevice(0) == INPUT_KBM)
+				/*if(InputPlayerGetDevice(0) == INPUT_KBM)
 				{
 					var mouseIcon = undefined;
 					if(i == INPUT_VERB.MenuAccept)
@@ -104,7 +119,7 @@ function GetButtonIcons()
 					{
 						buttonIcon[i][j] += "/"+UI_GetInputIconString(mouseIcon);
 					}
-				}
+				}*/
 			}
 		}
 	}
@@ -307,6 +322,3 @@ function InsertButtonIcons(str)
 
 self.GetClusterIcons();
 self.GetButtonIcons();
-
-updateText = true;
-prevDevice = InputPlayerGetDevice();

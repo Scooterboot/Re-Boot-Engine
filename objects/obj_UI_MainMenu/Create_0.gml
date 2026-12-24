@@ -39,7 +39,7 @@ fileEnergy = array_create(5, -1);
 itemList = ds_list_create();
 
 mainMenuEnviro = "main menu environment";
-environment = BentoEnvironmentCreate(mainMenuEnviro);
+environment = undefined;
 
 #region Main Menu
 

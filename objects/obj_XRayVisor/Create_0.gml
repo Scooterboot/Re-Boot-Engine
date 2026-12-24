@@ -38,18 +38,18 @@ xRaySoundPlayed = false;
 width = surface_get_width(application_surface)*2 + 8;
 height = surface_get_height(application_surface)*2 + 8;
 
-surfaceFront = surface_create(width,height);
-surfaceBack = surface_create(width,height);
-surfaceFrontTemp = surface_create(width,height);
-surfaceBackTemp = surface_create(width,height); 
-alphaMask = surface_create(width,height);
-alphaMaskTemp = surface_create(width,height);
-breakMask = surface_create(width,height);
-breakMaskTemp = surface_create(width,height);
+surfaceFront = noone;
+surfaceBack = noone;
+surfaceFrontTemp = noone;
+surfaceBackTemp = noone; 
+alphaMask = noone;
+alphaMaskTemp = noone;
+breakMask = noone;
+breakMaskTemp = noone;
 
-outlineSurf = surface_create(width,height);
-outlineSurf2 = surface_create(width,height);
-outlineSurfTemp = surface_create(width,height);
+outlineSurf = noone;
+outlineSurf2 = noone;
+outlineSurfTemp = noone;
 outlineFlash = 0;
 
 #region xray_redraw_front()
@@ -289,10 +289,3 @@ function xray_redraw_outline2()
 	surface_reset_target();
 }
 #endregion
-
-xray_redraw_front();
-xray_redraw_back();
-xray_redraw_alpha();
-xray_redraw_break();
-xray_redraw_outline();
-xray_redraw_outline2();

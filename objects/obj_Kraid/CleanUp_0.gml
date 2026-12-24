@@ -1,10 +1,6 @@
 /// @description 
 event_inherited();
 
-if(surface_exists(kraidSurf))
-{
-	surface_free(kraidSurf);
-}
 if(surface_exists(palSurface))
 {
 	surface_free(palSurface);

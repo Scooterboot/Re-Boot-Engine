@@ -22,7 +22,7 @@ if(canBeReflected)
 	
 	var reflec = noone;
 	var rnum = collision_line_list(_x,_y,_x+fVelX,_y+fVelY,obj_Reflec,true,true,reflecList,true);
-	if(tileCollide && array_contains(doorOpenType, true))
+	if(tileCollide && !position_meeting(x,y,obj_DoorHatch) && array_contains(doorOpenType, true))
 	{
 		rnum += collision_line_list(x,y,x+fVelX,y+fVelY,obj_DoorHatch,true,true,reflecList,true);
 	}
@@ -57,8 +57,8 @@ if(canBeReflected)
 				}
 			}
 		}
+		ds_list_clear(reflecList);
 	}
-	ds_list_clear(reflecList);
 	
 	if(instance_exists(reflec) && lastReflec != reflec)
 	{

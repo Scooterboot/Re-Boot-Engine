@@ -2,7 +2,7 @@
 if(InputPlayerGetDevice() == INPUT_KBM && instance_exists(obj_Mouse)) // && visor uses mouse for control == true
 {
 	surface_set_target(obj_Display.surfUI);
-	bm_set_one();
+	bm_set_UIBlend1();
 	
 	var cx = obj_Mouse.PosX(),
 		cy = obj_Mouse.PosY();
@@ -18,6 +18,6 @@ if(InputPlayerGetDevice() == INPUT_KBM && instance_exists(obj_Mouse)) // && viso
 	draw_circle(cx, cy, sO, true);
 	draw_set_alpha(1);
 	
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 	surface_reset_target();
 }

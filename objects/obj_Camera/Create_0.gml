@@ -1,5 +1,6 @@
 /// @description Initialize
 clampCam = true;
+pauseFlag = false;
 
 enum CamLimit
 {

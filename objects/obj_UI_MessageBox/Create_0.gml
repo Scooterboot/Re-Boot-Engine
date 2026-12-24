@@ -4,6 +4,11 @@ header = header_raw;
 description_raw = "";
 description = description_raw;
 
+button_raw = "${MenuAccept_0}";
+button = button_raw;
+buttonAlpha = 0;
+buttonAlphaNum = 1;
+
 updateText = true;
 
 enum Message
@@ -37,4 +42,4 @@ messageDurMax_Simple = 60;
 messageAlpha = 0;
 kill = false;
 
-InitControlVars("menu");
+surf = noone;

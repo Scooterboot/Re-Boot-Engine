@@ -1,4 +1,8 @@
 /// @description Screen fade
+if(!surface_exists(transSurf))
+{
+    transSurf = surface_create(ceil(global.zoomResWidth),ceil(global.zoomResHeight));
+}
 if(surface_exists(transSurf))
 {
 	surface_resize(transSurf,ceil(global.zoomResWidth),ceil(global.zoomResHeight));
@@ -11,11 +15,4 @@ if(surface_exists(transSurf))
 	gpu_set_blendenable(false);
     draw_surface_ext(transSurf,global.cameraX,global.cameraY,1,1,0,c_white,1);
 	gpu_set_blendenable(true);
-}
-else
-{
-    transSurf = surface_create(ceil(global.zoomResWidth),ceil(global.zoomResHeight));
-    surface_set_target(transSurf);
-    draw_clear_alpha(c_black,1);
-    surface_reset_target();
 }

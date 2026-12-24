@@ -132,17 +132,19 @@ headBoxRotSeq = [45, 45, 45, 32.5, 20, 7.5, -5, -17.5, -30, -30, -17.5, -5, 7.5,
 rHandFrame = 0;
 lHandFrame = 0;
 
-kraidSurf = surface_create(room_width, room_height);
-
 #region Palette
 
 eyeGlow = 0;
 eyeGlowNum = -1;
 
-palSurface = surface_create(sprite_get_height(pal_Kraid),sprite_get_width(pal_Kraid));
+palSurface = noone;
 
 function Palette()
 {
+	if(!surface_exists(palSurface))
+	{
+		palSurface = surface_create(sprite_get_height(pal_Kraid),sprite_get_width(pal_Kraid));
+	}
 	if(surface_exists(palSurface))
 	{
 		surface_set_target(palSurface);
@@ -193,10 +195,6 @@ function Palette()
 		gpu_set_colorwriteenable(1,1,1,1);
 		
 		surface_reset_target();
-	}
-	else
-	{
-		palSurface = surface_create(sprite_get_height(pal_Kraid),sprite_get_width(pal_Kraid));
 	}
 }
 function DrawPalSprite(_sprt,_index,_alpha)

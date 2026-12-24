@@ -52,7 +52,7 @@ else
 	gpu_set_colorwriteenable(0,0,0,1);
 	draw_surface(alphaMask,0,0);
 	gpu_set_colorwriteenable(1,1,1,1);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 
 	if(instance_exists(obj_XRayVisor))
 	{
@@ -66,7 +66,7 @@ else
 			draw_vertex_colour(visorX-camX+lengthdir_x(coneLength,coneDir - coneSpread),visorY-camY+lengthdir_y(coneLength,coneDir - coneSpread),0,0);
 			draw_primitive_end();
 
-			gpu_set_blendmode(bm_normal);
+			bm_reset();
 		}
 	}
 
@@ -93,10 +93,10 @@ if(instance_exists(obj_XRayVisor))
 
 	/*with(obj_Player)
 	{
-	    gpu_set_blendmode(bm_add);
+	    bm_set(bm_add);
 		//UpdatePlayerSurface(pal_XRay_Visor,1+xRayVisorFlash,0,0);
 		UpdatePlayerSurface(pal_XRay_Visor,0,1,0,xRayVisorFlash,0,2);
 		DrawPlayer(x,y,rotation,obj_XRay.alpha);
-	    gpu_set_blendmode(bm_normal);
+	    bm_reset();
 	}*/
 }

@@ -155,9 +155,9 @@ function DrawLimb(_name, _sprt, _bone, _bone2 = pointer_null) constructor
 	
 	surfW = sprite_get_width(sprt);
 	surfH = sprite_get_height(sprt);
-	limbSurf = surface_create(surfW,surfH);
+	limbSurf = noone;
 	rotScale = 5;
-	limbSurf2 = surface_create(surfW*rotScale,surfH*rotScale);
+	limbSurf2 = noone;
 	function Clean()
 	{
 		if(surface_exists(limbSurf))
@@ -188,6 +188,10 @@ function DrawLimb(_name, _sprt, _bone, _bone2 = pointer_null) constructor
 		var xOffset = sprite_get_xoffset(sprt),
 			yOffset = sprite_get_yoffset(sprt);
 		
+		if(!surface_exists(limbSurf))
+		{
+			limbSurf = surface_create(surfW,surfH);
+		}
 		if(surface_exists(limbSurf))
 		{
 			surface_set_target(limbSurf);
@@ -199,16 +203,13 @@ function DrawLimb(_name, _sprt, _bone, _bone2 = pointer_null) constructor
 			
 			surface_reset_target();
 		}
-		else
-		{
-			limbSurf = surface_create(surfW,surfH);
-			surface_set_target(limbSurf);
-			draw_clear_alpha(c_black,0);
-			surface_reset_target();
-		}
 		
 		if(rotScale > 1)
 		{
+			if(!surface_exists(limbSurf2))
+			{
+				limbSurf2 = surface_create(surfW*rotScale,surfH*rotScale);
+			}
 			if(surface_exists(limbSurf2))
 			{
 				surface_set_target(limbSurf2);
@@ -233,13 +234,6 @@ function DrawLimb(_name, _sprt, _bone, _bone2 = pointer_null) constructor
 				var sxx = scr_round(b.position.X-sc*sx-ss*sy),
 					syy = scr_round(b.position.Y-sc*sy+ss*sx);
 				draw_surface_ext(limbSurf2,sxx,syy,scaleX/rotScale,scaleY/rotScale,_rot,b.color,b.alpha);
-			}
-			else
-			{
-				limbSurf2 = surface_create(surfW*rotScale,surfH*rotScale);
-				surface_set_target(limbSurf2);
-				draw_clear_alpha(c_black,0);
-				surface_reset_target();
 			}
 		}
 		else

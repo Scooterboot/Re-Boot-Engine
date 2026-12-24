@@ -3,12 +3,13 @@
 /// "Consumes" all user input.
 /// 
 /// @param [layerOrName=current]
+/// @param [environmentOrName=current]
 
-function BentoInputConsume(_layerOrName = undefined)
+function BentoInputConsume(_layerOrName = undefined, _environmentOrName = undefined)
 {
     static _hotkeyArray = [];
     
-    with(__BentoLayerSeek(_layerOrName))
+    with(__BentoLayerSeek(_layerOrName,_environmentOrName))
     {
         __primaryConsumed = true;
         
@@ -16,7 +17,7 @@ function BentoInputConsume(_layerOrName = undefined)
         var _key = ds_map_find_first(_map);
         repeat(ds_map_size(_map))
         {
-            __hotkeyConsumedMap[? _key] = true;
+            __hotkeyConsumedMap[? _key] = true; //TODO - Consider moving consume to environment
             _key = ds_map_find_next(_map, _key);
         }
     }

@@ -1185,8 +1185,8 @@ mbTrailCol2 = array_create(mbTrailLength, mbTrailColor_End);
 mbTrailNum = 0;
 mbTrailNumRate = 1;
 
-mbTrailSprtSurf = surface_create(sprite_get_width(sprt_Player_MorphTrail),sprite_get_height(sprt_Player_MorphTrail));
-mbTrailSurface = surface_create(global.resWidth,global.resHeight);
+mbTrailSprtSurf = noone;
+mbTrailSurface = noone;
 mbTrailAlpha = 0;
 
 #endregion
@@ -1216,7 +1216,7 @@ function AfterImage(_player, _alpha, _num) constructor
 	surfW = player.surfW;
 	surfH = player.surfH;
 	rotScale = player.rotScale;
-	aftImgSurf = surface_create(surfW*rotScale,surfH*rotScale);
+	aftImgSurf = noone;
 	
 	function Update()
 	{
@@ -1240,6 +1240,10 @@ function AfterImage(_player, _alpha, _num) constructor
 	initSurf = false;
 	function Draw()
 	{
+		if(!surface_exists(aftImgSurf))
+		{
+			aftImgSurf = surface_create(surfW*rotScale,surfH*rotScale);
+		}
 		if(surface_exists(aftImgSurf))
 		{
 			if(!initSurf)
@@ -4387,15 +4391,10 @@ function SetArmPosClimb()
 }
 #endregion
 #region SetArmPosSpark
-function SetArmPosSpark(_rotation)
+function SetArmPosSpark()
 {
 	armOffsetX = -9 * dsin(22.5 * max(bodyFrame-1,0));
 	armOffsetY = 3;
-	var _len = point_distance(0,0,armOffsetX,armOffsetY),
-		_dir = point_direction(0,0,armOffsetX,armOffsetY);
-	
-	armOffsetX = lengthdir_x(_len,_rotation+_dir);
-	armOffsetY = lengthdir_y(_len,_rotation+_dir);
 }
 #endregion
 #region SetArmPosSomersault
@@ -4426,6 +4425,14 @@ function SetArmPosSomersault(sFrameMax, degNum, frame6)
 	armOffsetY = lengthdir_y(_len,_dir+rotation);
 }
 #endregion
+#region GetRotatedArmPos
+function GetRotatedArmPos(rot)
+{
+	var _armDir = point_direction(0,0,armOffsetX,armOffsetY),
+		_armDist = point_distance(0,0,armOffsetX,armOffsetY);
+	return new Vector2(lengthdir_x(_armDist, _armDir + rot),lengthdir_y(_armDist, _armDir + rot));
+}
+#endregion
 
 #region Palette
 
@@ -4434,7 +4441,7 @@ chargeReleaseFlash = 0;
 shaderFlash = 0;
 shaderFlashMax = 4;
 
-palSurface = surface_create(sprite_get_width(pal_Player_PowerSuit),sprite_get_height(pal_Player_PowerSuit));
+palSurface = noone;
 
 enum PlayerPal
 {
@@ -4465,7 +4472,7 @@ morphPal = 0;
 ballGlowIndex = 0;
 ballGlowSpiderAlph = 0;
 ballGlowSpiderIndex = 0;
-ballGlowSurf = surface_create(sprite_get_width(pal_Player_BallGlow),sprite_get_height(pal_Player_BallGlow));
+ballGlowSurf = noone;
 
 heatPal = 0;
 heatPalNum = 1;
@@ -4478,7 +4485,7 @@ screwPalNum = 1;
 hyperFired = 0;
 hyperPal = 0;
 
-cFlashPalSurf = surface_create(sprite_get_width(pal_Player_CrystalFlash),sprite_get_height(pal_Player_CrystalFlash));
+cFlashPalSurf = noone;
 cFlashPal = 0;
 cFlashPal2 = 0;
 cFlashPalDiff = 0;
@@ -4489,6 +4496,10 @@ fastWJFlash = 0;
 
 function PaletteSurface()
 {
+	if(!surface_exists(palSurface))
+	{
+		palSurface = surface_create(sprite_get_width(pal_Player_PowerSuit),sprite_get_height(pal_Player_PowerSuit));
+	}
 	if(surface_exists(palSurface))
 	{
 		surface_set_target(palSurface);
@@ -4758,11 +4769,11 @@ function PaletteSurface()
 		
 		surface_reset_target();
 	}
-	else
-	{
-		palSurface = surface_create(sprite_get_width(pal_Player_PowerSuit),sprite_get_height(pal_Player_PowerSuit));
-	}
 	
+	if(!surface_exists(ballGlowSurf))
+	{
+		ballGlowSurf = surface_create(sprite_get_width(pal_Player_BallGlow),sprite_get_height(pal_Player_BallGlow));
+	}
 	if(surface_exists(ballGlowSurf))
 	{
 		if((item[Item.MagniBall] || item[Item.SpiderBall]) && animState == AnimState.Morph)
@@ -4804,7 +4815,7 @@ function PaletteSurface()
 		
 		surface_set_target(ballGlowSurf);
 		draw_clear_alpha(c_black,0);
-		bm_set_one();
+		bm_set_UIBlend1();
 		
 		var palSet = pal_Player_BallGlow;
 		if(item[Item.VariaSuit])
@@ -4836,11 +4847,11 @@ function PaletteSurface()
 		bm_reset();
 		surface_reset_target();
 	}
-	else
-	{
-		ballGlowSurf = surface_create(sprite_get_width(pal_Player_BallGlow),sprite_get_height(pal_Player_BallGlow));
-	}
 	
+	if(!surface_exists(cFlashPalSurf))
+	{
+		cFlashPalSurf = surface_create(sprite_get_width(pal_Player_CrystalFlash),sprite_get_height(pal_Player_CrystalFlash));
+	}
 	if(surface_exists(cFlashPalSurf))
 	{
 		surface_set_target(cFlashPalSurf);
@@ -4862,10 +4873,6 @@ function PaletteSurface()
 		
 		surface_reset_target();
 	}
-	else
-	{
-		cFlashPalSurf = surface_create(sprite_get_width(pal_Player_CrystalFlash),sprite_get_height(pal_Player_CrystalFlash));
-	}
 }
 function DrawPalSprite(_sprt,_index,_alpha)
 {
@@ -4875,7 +4882,7 @@ function DrawPalSprite(_sprt,_index,_alpha)
 #endregion
 
 #region PreDrawPlayer
-function PreDrawPlayer(xx, yy, rot, alpha)
+function PreDrawPlayer(xx, yy, alpha)
 {
 	if(_MORPH_TRAIL)
 	{
@@ -4979,12 +4986,12 @@ function PreDrawPlayer(xx, yy, rot, alpha)
 				
 				surface_reset_target();
 				
-				gpu_set_blendmode(bm_add);
+				bm_set(bm_add);
 				for(var i = 1; i <= 2; i++)
 				{
 					draw_surface_ext(mbTrailSurface, camX, camY, 1, 1, 0, c_white, alpha/i);
 				}
-				gpu_set_blendmode(bm_normal);
+				bm_reset();
 			}
 		}
 		else
@@ -5016,13 +5023,17 @@ function PreDrawPlayer(xx, yy, rot, alpha)
 
 surfW = 128;
 surfH = 128;
-playerSurf = surface_create(surfW,surfH);
+playerSurf = noone;
 
 rotScale = 5;//8;
-playerSurf2 = surface_create(surfW*rotScale,surfH*rotScale);
+playerSurf2 = noone;
 
 function UpdatePlayerSurface(_palSurface)
 {
+	if(!surface_exists(playerSurf))
+	{
+		playerSurf = surface_create(surfW,surfH);
+	}
 	if(surface_exists(playerSurf))
 	{
 		surface_set_target(playerSurf);
@@ -5084,14 +5095,11 @@ function UpdatePlayerSurface(_palSurface)
 	
 		surface_reset_target();
 	}
-	else
-	{
-		playerSurf = surface_create(surfW,surfH);
-		surface_set_target(playerSurf);
-		draw_clear_alpha(c_black,0);
-		surface_reset_target();
-	}
 	
+	if(!surface_exists(playerSurf2))
+	{
+		playerSurf2 = surface_create(surfW*rotScale,surfH*rotScale);
+	}
 	if(surface_exists(playerSurf2))
 	{
 		surface_set_target(playerSurf2);
@@ -5107,13 +5115,6 @@ function UpdatePlayerSurface(_palSurface)
 		draw_surface_ext(playerSurf,0,0,rotScale,rotScale,0,c_white,1);
 		shader_reset();
 		
-		surface_reset_target();
-	}
-	else
-	{
-		playerSurf2 = surface_create(surfW*rotScale,surfH*rotScale);
-		surface_set_target(playerSurf2);
-		draw_clear_alpha(c_black,0);
 		surface_reset_target();
 	}
 }
@@ -5135,10 +5136,12 @@ function DrawPlayer(posX, posY, _rotation, alpha)
 }
 #endregion
 #region PostDrawPlayer
-function PostDrawPlayer(posX, posY, rot, alph)
+function PostDrawPlayer(posX, posY, alph)
 {
 	var xx = scr_round(posX),
 		yy = scr_round(posY);
+	
+	var _rotArmPos = self.GetRotatedArmPos(rotation);
 	
 	if(introAnimState != -1)
 	{
@@ -5167,9 +5170,9 @@ function PostDrawPlayer(posX, posY, rot, alph)
 		
 		if(introAnimFrameCounter < 2)
 		{
-			gpu_set_blendmode(bm_add);
+			bm_set(bm_add);
 			draw_sprite_ext(sprt_Player_IntroFX,introAnimFrame,scr_round(xx+sprtOffsetX),scr_round(yy+sprtOffsetY),1,1,0,make_color_rgb(0,255,114),alph);
-			gpu_set_blendmode(bm_normal);
+			bm_reset();
 		}
 	}
 	else
@@ -5196,9 +5199,9 @@ function PostDrawPlayer(posX, posY, rot, alph)
 		
 		if(saveAnimFrameCounter < 2)
 		{
-			gpu_set_blendmode(bm_add);
+			bm_set(bm_add);
 			draw_sprite_ext(sprt_Player_IntroFX,saveAnimFrame,scr_round(xx+sprtOffsetX),scr_round(yy+sprtOffsetY),1,1,0,make_color_rgb(0,255,114),alph);
-			gpu_set_blendmode(bm_normal);
+			bm_reset();
 		}
 	}
 	
@@ -5254,9 +5257,9 @@ function PostDrawPlayer(posX, posY, rot, alph)
 			{
 				_sprt = sprt_Player_SpiderBallFX;
 			}
-			gpu_set_blendmode(bm_add);
-			draw_sprite_ext(_sprt,spiderGlowIndex,scr_round(xx+sprtOffsetX),scr_round(yy+sprtOffsetY),1,1,rot,c_white,min(spiderGlowAlpha,maxGlow2)*alph);
-			gpu_set_blendmode(bm_normal);
+			bm_set(bm_add);
+			draw_sprite_ext(_sprt,spiderGlowIndex,scr_round(xx+sprtOffsetX),scr_round(yy+sprtOffsetY),1,1,0,c_white,min(spiderGlowAlpha,maxGlow2)*alph);
+			bm_reset();
 		}
 	}
 	else
@@ -5295,9 +5298,9 @@ function PostDrawPlayer(posX, posY, rot, alph)
 			{
 				shineRot -= 180;
 			}
-			gpu_set_blendmode(bm_add);
+			bm_set(bm_add);
 			draw_sprite_ext(sprt_Player_ShineSparkFX,sFrame,shineX+sprtOffsetX,shineY+sprtOffsetY,dir,1,shineRot,c_lime,alph*0.75);
-			gpu_set_blendmode(bm_normal);
+			bm_reset();
 			shineFrameCounter += 1*(!global.GamePaused());
 			if(shineFrameCounter >= 2)
 			{
@@ -5325,9 +5328,9 @@ function PostDrawPlayer(posX, posY, rot, alph)
 			{
 				shineRot -= 180;
 			}
-			gpu_set_blendmode(bm_add);
+			bm_set(bm_add);
 			draw_sprite_ext(sprt_Player_ShineSparkFX,sFrame,shineX+sprtOffsetX,shineY+sprtOffsetY,dir*0.75,0.75,shineRot,c_white,alph*0.9);
-			gpu_set_blendmode(bm_normal);
+			bm_reset();
 			
 			shineFrameCounter += 1*(!global.GamePaused());
 			if(shineFrameCounter >= 2)
@@ -5363,9 +5366,9 @@ function PostDrawPlayer(posX, posY, rot, alph)
 		{
 			shineRot -= 180;
 		}
-		gpu_set_blendmode(bm_add);
+		bm_set(bm_add);
 		draw_sprite_ext(sprt_Player_ShineSparkFX,sFrame,shineX+sprtOffsetX,shineY+sprtOffsetY,dir,1,shineRot,c_white,alph*0.9);
-		gpu_set_blendmode(bm_normal);
+		bm_reset();
 	}
 	else
 	{
@@ -5386,9 +5389,9 @@ function PostDrawPlayer(posX, posY, rot, alph)
 		{
 			a = 0.5;
 		}
-		gpu_set_blendmode(bm_add);
+		bm_set(bm_add);
 		draw_sprite_ext(sprt_Player_ScrewAttackFX,screwFrame,xx,yy,dir,1,0,make_color_rgb(0,255,114),alph*a);
-		gpu_set_blendmode(bm_normal);
+		bm_reset();
 	}
 	else
 	{
@@ -5401,8 +5404,8 @@ function PostDrawPlayer(posX, posY, rot, alph)
 		var sprt = sprt_GrappleBeamChain,
 			linklength = sprite_get_width(sprt);
 		
-		var startX = scr_round(xx+sprtOffsetX+armOffsetX),
-			startY = scr_round(yy+sprtOffsetY+runYOffset+armOffsetY),
+		var startX = scr_round(xx+sprtOffsetX+_rotArmPos.X),
+			startY = scr_round(yy+sprtOffsetY+runYOffset+_rotArmPos.Y),
 			endX = scr_round(xx + (grapple.x - x)),
 			endY = scr_round(yy + (grapple.y - y));
 		var length = point_distance(startX, startY, endX, endY),
@@ -5476,8 +5479,8 @@ function PostDrawPlayer(posX, posY, rot, alph)
 		var sprt = sprt_GravGrappleChain,
 			linklength = sprite_get_width(sprt);
 		
-		var startX = scr_round(xx+sprtOffsetX+armOffsetX),
-	        startY = scr_round(yy+sprtOffsetY+runYOffset+armOffsetY),
+		var startX = scr_round(xx+sprtOffsetX+_rotArmPos.X),
+	        startY = scr_round(yy+sprtOffsetY+runYOffset+_rotArmPos.Y),
 	        endX = scr_round(xx + (gravGrapple.x - x)),
 	        endY = scr_round(yy + (gravGrapple.y - y));
 		var length = point_distance(startX, startY, endX, endY),
@@ -5610,7 +5613,7 @@ function PostDrawPlayer(posX, posY, rot, alph)
 				}
 				
 				var partRange = 24;
-				var pX = xx+sprtOffsetX+armOffsetX, pY = yy+sprtOffsetY+runYOffset+armOffsetY;
+				var pX = xx+sprtOffsetX+_rotArmPos.X, pY = yy+sprtOffsetY+runYOffset+_rotArmPos.Y;
 				var part = instance_create_layer(pX+random_range(-partRange,partRange),pY+random_range(-partRange,partRange),"Player",obj_ChargeParticle);
 				part.color1 = color1;
 				part.color2 = color2;
@@ -5657,7 +5660,7 @@ function PostDrawPlayer(posX, posY, rot, alph)
 		
 		if(animState != AnimState.Morph)
 		{
-			draw_sprite_ext(beamChargeAnim,chargeSetFrame,xx+sprtOffsetX+armOffsetX,yy+sprtOffsetY+runYOffset+armOffsetY,image_xscale,image_yscale,0,c_white,alph);
+			draw_sprite_ext(beamChargeAnim,chargeSetFrame,xx+sprtOffsetX+_rotArmPos.X,yy+sprtOffsetY+runYOffset+_rotArmPos.Y,image_xscale,image_yscale,0,c_white,alph);
 			var blend = make_color_rgb(230,120,32);
 	        if(isIce)
 	        {
@@ -5671,9 +5674,9 @@ function PostDrawPlayer(posX, posY, rot, alph)
 	        {
 	            blend = make_color_rgb(32,176,16);
 	        }
-	        gpu_set_blendmode(bm_add);
-	        draw_sprite_ext(sprt_ChargeAnimGlow,chargeSetFrame,scr_round(xx+sprtOffsetX+armOffsetX),scr_round(yy+sprtOffsetY+runYOffset+armOffsetY),image_xscale,image_yscale,0,blend,alph*0.5);
-	        gpu_set_blendmode(bm_normal);
+	        bm_set(bm_add);
+	        draw_sprite_ext(sprt_ChargeAnimGlow,chargeSetFrame,scr_round(xx+sprtOffsetX+_rotArmPos.X),scr_round(yy+sprtOffsetY+runYOffset+_rotArmPos.Y),image_xscale,image_yscale,0,blend,alph*0.5);
+	        bm_reset();
 		}
 	}
 	else

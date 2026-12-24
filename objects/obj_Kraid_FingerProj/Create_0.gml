@@ -44,4 +44,4 @@ function OnYCollision(fVY, isOOB = false)
 	self.BounceLimit();
 }
 
-palSurface = surface_create(sprite_get_height(pal_Kraid),sprite_get_width(pal_Kraid));
+palSurface = noone;

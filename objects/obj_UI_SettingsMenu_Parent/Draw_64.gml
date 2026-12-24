@@ -18,7 +18,7 @@ if(surface_exists(surf))
 	BentoDrawClear(, 1);
 	draw_sprite_ext(bg_Space, 0, ww/2, hh/2, 1, 1, 0,c_white,1);
 	
-	bm_set_one();
+	bm_set_UIBlend1();
 	
 	BentoEnvironmentDraw(environment);
 	
@@ -35,7 +35,7 @@ if(surface_exists(surf))
 	if(screenFade > 0)
 	{
 		surface_set_target(obj_Display.surfUI);
-		bm_set_one();
+		bm_set_UIBlend1();
 		
 		draw_surface_ext(surf, 0,0, 1,1, 0, c_white, screenFade);
 		

@@ -98,8 +98,8 @@ function __InputConfigVerbs()
 	
 	InputDefineVerb(INPUT_VERB.Start,			"start",			vk_enter,	gp_start);
 	InputDefineVerb(INPUT_VERB.MenuAccept,		"menu accept",		ord("Z"),	_gp_face1);
-	InputDefineVerb(INPUT_VERB.MenuCancel,		"menu cancel",		ord("X"),	[_gp_face2, gp_face3]);
-	InputDefineVerb(INPUT_VERB.MenuSecondary,	"menu secondary",	ord("C"),	gp_face4);
+	InputDefineVerb(INPUT_VERB.MenuCancel,		"menu cancel",		ord("X"),	_gp_face2);
+	InputDefineVerb(INPUT_VERB.MenuSecondary,	"menu secondary",	ord("C"),	gp_face3);
 	InputDefineVerb(INPUT_VERB.MenuTertiary,	"menu tertiary",	ord("V"),	_gp_select);
 	InputDefineVerb(INPUT_VERB.MenuR1,			"menu r1",			ord("W"),	gp_shoulderr);
 	InputDefineVerb(INPUT_VERB.MenuR2,			"menu r2",			ord("S"),	gp_shoulderrb);

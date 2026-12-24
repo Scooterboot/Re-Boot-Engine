@@ -108,10 +108,10 @@ if(room == rm_GameOver)
 	draw_set_color(c_white);
 
 	var col2 = make_color_rgb(26,108,0);
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	draw_rectangle_color(xx-32,yy+hh-height,xx+(ww/2),yy+hh,c_black,col2,col2,c_black,false);
 	draw_rectangle_color(xx+(ww/2),yy+hh-height,xx+ww+32,yy+hh,col2,c_black,c_black,col2,false);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 	
 	var tipx = scr_round(xx+(ww/2)),
 		tipy = scr_round(yy+hh-4);

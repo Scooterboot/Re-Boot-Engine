@@ -323,9 +323,9 @@ function DrawInventoryPlayer()
 	draw_rectangle(-1,-1,ww+1,global.resHeight+1,false);
 	draw_set_color(c_white);
 	draw_set_alpha(1);
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	draw_sprite_ext(sprt_Sub_InvBG,0,ww/2,-30+scr_round(playerOffsetY/2),1,1,0,c_white,1);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 
 	var P = obj_Player;
 
@@ -616,9 +616,9 @@ function DrawInventoryPlayer()
 		
 			surface_reset_target();
 		
-			gpu_set_blendmode(bm_add);
+			bm_set(bm_add);
 			draw_surface_ext(playerGlowSurf2,0,0,1,1,0,c_white,1);
-			gpu_set_blendmode(bm_normal);
+			bm_reset();
 		}
 	}
 	else
@@ -650,10 +650,10 @@ function DrawInventoryPlayer_Retro()
 	draw_rectangle(-1,-1,ww+1,global.resHeight+1,false);
 	draw_set_color(c_white);
 	draw_set_alpha(1);
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	//draw_sprite_ext(sprt_Sub_InvBG,0,ww/2,hh+45,1,-1,0,c_white,1);
 	draw_sprite_ext(sprt_Sub_InvBG_Retro,0,ww/2,hh/2,1,1,0,c_white,1);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 	
 	draw_sprite_ext(sprt_Sub_Lines_Base,0,ww/2,hh/2,1,1,0,c_white,1);
 	var l = -1;
@@ -1091,9 +1091,9 @@ function DrawInventoryPlayer_Retro()
 		
 			surface_reset_target();
 		
-			gpu_set_blendmode(bm_add);
+			bm_set(bm_add);
 			draw_surface_ext(playerGlowSurf2,0,0,1,1,0,c_white,1);
-			gpu_set_blendmode(bm_normal);
+			bm_reset();
 		}
 	}
 	else

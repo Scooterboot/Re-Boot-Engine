@@ -20,3 +20,6 @@ prevArea = noone;
 
 hudMapFlashAlpha = 0;
 hudMapFlashNum = 1;
+
+surf = noone;
+pauseBlurSurf = noone;

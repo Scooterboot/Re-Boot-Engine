@@ -4,6 +4,10 @@
 
 //draw_sprite_ext(sprite_index,image_index,scr_round(x),scr_round(y),image_xscale,image_yscale,rot,image_blend,image_alpha);
 
+if(!surface_exists(surf))
+{
+	surf = surface_create(surfW*rotScale,surfH*rotScale);
+}
 if(surface_exists(surf))
 {
 	surface_set_target(surf);
@@ -32,11 +36,4 @@ if(surface_exists(surf))
 		surfFY = scr_round(y) - surfCos*surfY + surfSin*surfX;
 	
 	draw_surface_ext(surf,surfFX,surfFY,1/rotScale,1/rotScale,rot,image_blend,image_alpha);
-}
-else
-{
-	surf = surface_create(surfW*rotScale,surfH*rotScale);
-	surface_set_target(surf);
-	draw_clear_alpha(c_black,0);
-	surface_reset_target();
 }

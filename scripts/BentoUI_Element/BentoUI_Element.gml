@@ -1,9 +1,9 @@
 function BentoUI_Element(_width, _height, _rawText = [], _creatorUI, _parent = other) : BentoConstrAncestor(_parent) constructor
 {
-	BentoLayoutSetResize(BENTO_RESIZE_NORMAL, BENTO_RESIZE_NORMAL);
+	//BentoLayoutSetResize(BENTO_RESIZE_NORMAL, BENTO_RESIZE_NORMAL);
 	BentoLayoutSetSize(_width, _height);
-	BentoLayoutSetMinSize(_width, _height);
-	BentoLayoutSetMaxSize(_width, _height);
+	//BentoLayoutSetMinSize(_width, _height);
+	//BentoLayoutSetMaxSize(_width, _height);
 	
 	creatorUI = _creatorUI;
 	
@@ -21,7 +21,7 @@ function BentoUI_Element(_width, _height, _rawText = [], _creatorUI, _parent = o
 	updateText = true;
 	static _GetText = function()
 	{
-		if(updateText || obj_UI_Controller.updateText)
+		if(updateText || global.updateText)
 		{
 			for(var i = 0; i < array_length(rawText); i++)
 			{

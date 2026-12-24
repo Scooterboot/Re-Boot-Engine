@@ -96,6 +96,7 @@ function __BentoClassLayer(_environment, _name) constructor
     __hoverElement       = BENTO_NO_ELEMENT;
     __hoverElementSoft   = BENTO_NO_ELEMENT;
     __hoverElementStored = undefined;
+    __hoverElementDraw   = BENTO_NO_ELEMENT;
     __primaryState       = __BENTO_STATE_OFF;
     __primaryConsumed    = false;
     __holdElement        = BENTO_NO_ELEMENT;
@@ -123,10 +124,19 @@ function __BentoClassLayer(_environment, _name) constructor
         __environment.__RemoveLayer(self);
     }
     
-    static __ClearHoverElement = function()
+    static __ClearHoverElement = function(_alwaysClearHoverDraw)
     {
         __hoverElement = BENTO_NO_ELEMENT;
-            
+        
+        //Only clear the drawn hover element if we're allowed to based
+        //on our input mode and `BENTO_MOUSE_DRAW_HOVER_PERSISTS`
+        if (_alwaysClearHoverDraw
+        ||  (not BENTO_MOUSE_DRAW_HOVER_PERSISTS)
+        ||  (__inputMode != BENTO_MODE_MOUSE))
+        {
+            __hoverElementDraw = BENTO_NO_ELEMENT;
+        }
+        
         //So long as we have a drag & drop element, set its target
         if (BentoExists(__carryItemElement))
         {
@@ -163,7 +173,7 @@ function __BentoClassLayer(_environment, _name) constructor
             ||  (_backgroundHover == BENTO_MAINTAIN_POINTER) && (not __inputModePointer)
             ||  (_backgroundHover == BENTO_MAINTAIN_NAVIGATION) && (not __inputModeNavigation)) 
             {
-                __ClearHoverElement();
+                __ClearHoverElement(true);
             }
         }
         else
@@ -420,20 +430,36 @@ function __BentoClassLayer(_environment, _name) constructor
         }
         
         //Update hotkey input
-        var _globalHotkeyInputMap = _environment.__envHotkeyInputMap;
-        var _key = ds_map_find_first(_globalHotkeyInputMap);
-        repeat(ds_map_size(_globalHotkeyInputMap))
+        var _globalHotkeyStateMap = _environment.__envHotkeyStateMap;
+        var _key = ds_map_find_first(_globalHotkeyStateMap);
+        repeat(ds_map_size(_globalHotkeyStateMap))
         {
             var _state = (__hotkeyStateMap[? _key] ?? __BENTO_STATE_OFF) >> 1;
-            if (_globalHotkeyInputMap[? _key] ?? false) _state |= __BENTO_STATE_START;
+            
+            var _globalState = _globalHotkeyStateMap[? _key];
+            if (_state == __BENTO_STATE_OFF)
+            {
+                if (_globalState == __BENTO_STATE_START) //Only retrigger on exactly START
+                {
+                    _state |= __BENTO_STATE_START;
+                }
+            }
+            else
+            {
+                if (_globalState & __BENTO_STATE_START)
+                {
+                    _state |= __BENTO_STATE_START;
+                }
+            }
+            
             __hotkeyStateMap[? _key] = _state;
             
             if (_state == __BENTO_STATE_START)
             {
-                __hotkeyConsumedMap[? _key] = false;
+                __hotkeyConsumedMap[? _key] = false; //TODO - Consider moving consume to environment
             }
             
-            _key = ds_map_find_next(_globalHotkeyInputMap, _key);
+            _key = ds_map_find_next(_globalHotkeyStateMap, _key);
         }
     }
     
@@ -662,7 +688,7 @@ function __BentoClassLayer(_environment, _name) constructor
                             &&  __environment.__textHandler.__cancelOnClick)
                             {
                                 __environment.__textHandler.__Terminate(BENTO_TEXT_ABORT);
-                                __ClearHoverElement();
+                                __ClearHoverElement(true);
                             }
                         }
                         else if (BentoExists(__focusTop)) //Detect clicking off of a pop-up
@@ -674,12 +700,12 @@ function __BentoClassLayer(_environment, _name) constructor
                                 if (_focusType == BENTO_FOCUS_POINTER_CANCEL_ON_CLICK)
                                 {
                                     BentoFocusClose(__focusTop);
-                                    __ClearHoverElement();
+                                    __ClearHoverElement(true);
                                 }
                                 else if (_focusType == BENTO_FOCUS_POINTER_DESTROY_ON_CLICK)
                                 {
                                     BentoDestroy(__focusTop);
-                                    __ClearHoverElement();
+                                    __ClearHoverElement(true);
                                 }
                             }
                         }
@@ -839,13 +865,13 @@ function __BentoClassLayer(_environment, _name) constructor
         }
         
         //Draw the hovered element if it's not inside a scissor. If the hovered element is inside
-        //a scissor then it'll be drawn by `__BentoScissorPop()`
-        if (BentoExists(__hoverElement))
+        //a scissor then it'll be drawn by `__BentoDrawScissorPop()`
+        if (BentoExists(__hoverElementDraw))
         {
-            var _hoverElementVars = __hoverElement.BENTO_VARS;
-            if (_hoverElementVars.__scissorParent == __rootElement.BENTO_VARS)
+            var _drawElementVars = __hoverElementDraw.BENTO_VARS;
+            if (_drawElementVars.__scissorParent == __rootElement.BENTO_VARS)
             {
-                _hoverElementVars.__eventDrawHover();
+                _drawElementVars.__eventDrawHover();
             }
         }
         

@@ -7,6 +7,6 @@ animCounterMax = 90;
 animW = 0;
 animH = 0;
 
-surf = surface_create(global.resWidth*2,global.resHeight*2);
+surf = noone;
 
 player = noone;

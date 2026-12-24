@@ -10,7 +10,7 @@ if(room != rm_MainMenu && pauseAnim > 0)
 	}
 	
 	surface_set_target(obj_Display.surfUI);
-	bm_set_one();
+	bm_set_UIBlend1();
 	
 	draw_set_color(c_black);
 	draw_set_alpha(0.75*pauseAnim);
@@ -264,7 +264,7 @@ if(room != rm_MainMenu && pauseAnim > 0)
 	draw_circle(cx, cy, sO, true);
 	draw_set_alpha(1);
 	
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 	surface_reset_target();
 }
 else

@@ -19,19 +19,23 @@ if(!global.GamePaused())
 	imgIndex = scr_wrap(imgIndex + 0.075, 0, image_number-1);
 }
 
-gpu_set_blendmode(bm_add);
+bm_set(bm_add);
 draw_set_alpha(fAlpha*waterColorAlpha);
 draw_set_color(waterColor);
 draw_rectangle(pos.X,pos.Y,pos.X+self.SurfWidth(),pos.Y+self.SurfHeight(),0);
 draw_set_color(c_white);
 draw_set_alpha(1);
-gpu_set_blendmode(bm_normal);
+bm_reset();
 
 self.WaterSurface();
 self.GlowSurface();
 self.MaskSurface();
 self.RefractSurface();
 
+if(!surface_exists(finalSurface))
+{
+	finalSurface = surface_create(SurfWidth(),SurfHeight());
+}
 if(surface_exists(finalSurface))
 {
 	surface_resize(finalSurface, self.SurfWidth(),self.SurfHeight());
@@ -78,23 +82,16 @@ if(surface_exists(finalSurface))
 			draw_vertex_colour(visorX-pos.X+lengthdir_x(500,coneDir - coneSpread),visorY-pos.Y+lengthdir_y(500,coneDir - coneSpread),0,0);
 			draw_primitive_end();
 
-			gpu_set_blendmode(bm_normal);
+			bm_reset();
 		}
 	}
 	
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	self.DrawDistortSurf(waterSurface,-spriteW/2,0,fAlpha);
 	self.DrawDistortSurf(waterSurfaceRefract,-spriteW/2,0,1);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 	
 	surface_reset_target();
 	
 	draw_surface_ext(finalSurface,pos.X,pos.Y,1,1,0,image_blend,image_alpha);
-}
-else
-{
-	finalSurface = surface_create(SurfWidth(),SurfHeight());
-	surface_set_target(finalSurface);
-	draw_clear_alpha(c_black,0);
-	surface_reset_target();
 }

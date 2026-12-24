@@ -41,7 +41,9 @@ function ControlInput(_verbIndex, _keyboardPressType, _keyboardComboType, _gamep
 	pressTypeAllowed[PressType.Hold]		= true;
 	pressTypeAllowed[PressType.LongHold]	= true;
 	pressTypeAllowed[PressType.Release]		= true;
+	renamePressToToggle = false;
 	
+	allowPressTypeChange = true;
 	allowCombo = true;
 	
 	inputCounter = 0;
@@ -133,20 +135,219 @@ for(var i = 0; i < INPUT_VERB._Length; i++)
 	var _pressTypeKB = PressType.Press,
 		_comboTypeKB = ComboType.Or,
 		_pressTypeGP = PressType.Press,
-		_comboTypeGP = ComboType.Or;
+		_comboTypeGP = ComboType.Or,
+		_pressTypeAllowed = array_create(7, true),
+		_renamePressToToggle = false,
+		
+		_allowPressTypeChange = false,
+		_allowCombo = false;
 	
-	if(i == INPUT_VERB.Sprint || i == INPUT_VERB.SpiderBall)
+	#region per verb logic
+	switch(i)
 	{
-		_pressTypeKB = PressType.Hold;
-		_pressTypeGP = PressType.Hold;
+		//case INPUT_VERB.MenuUp: break;
+		//case INPUT_VERB.MenuDown: break;
+		//case INPUT_VERB.MenuLeft: break;
+		//case INPUT_VERB.MenuRight: break;
+		
+		//case INPUT_VERB.MenuScrollUp: break;
+		//case INPUT_VERB.MenuScrollDown: break;
+		
+		case INPUT_VERB.Start:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.MenuAccept:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.MenuCancel: 
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.MenuSecondary:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.MenuTertiary:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.MenuR1:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.MenuR2:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.MenuL1:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.MenuL2:
+			_allowCombo = true;
+		break;
+	
+		//case INPUT_VERB.PlayerUp: break;
+		//case INPUT_VERB.PlayerDown: break;
+		//case INPUT_VERB.PlayerLeft: break;
+		//case INPUT_VERB.PlayerRight: break;
+	
+		case INPUT_VERB.Jump:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.Fire:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.Sprint:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.Dodge:
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.InstaShield:
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.Morph:
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.BoostBall:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.SpiderBall:
+			_pressTypeKB = PressType.Hold;
+			_pressTypeGP = PressType.Hold;
+			_pressTypeAllowed[PressType.Tap]		= false;
+			_pressTypeAllowed[PressType.DoubleTap]	= false;
+			_pressTypeAllowed[PressType.Press]		= true;
+			_pressTypeAllowed[PressType.LongPress]	= false;
+			_pressTypeAllowed[PressType.Hold]		= true;
+			_pressTypeAllowed[PressType.LongHold]	= false;
+			_pressTypeAllowed[PressType.Release]	= false;
+			_renamePressToToggle = true;
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+	
+		case INPUT_VERB.AimUp:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.AimDown:
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.AimLock:
+			_pressTypeKB = PressType.Hold;
+			_pressTypeGP = PressType.Hold;
+			_pressTypeAllowed[PressType.Tap]		= false;
+			_pressTypeAllowed[PressType.DoubleTap]	= false;
+			_pressTypeAllowed[PressType.Press]		= true;
+			_pressTypeAllowed[PressType.LongPress]	= false;
+			_pressTypeAllowed[PressType.Hold]		= true;
+			_pressTypeAllowed[PressType.LongHold]	= false;
+			_pressTypeAllowed[PressType.Release]	= false;
+			_renamePressToToggle = true;
+			_comboTypeKB = ComboType.And;
+			_comboTypeGP = ComboType.And;
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.ReverseAim:
+			_pressTypeKB = PressType.Hold;
+			_pressTypeGP = PressType.Hold;
+			_pressTypeAllowed[PressType.Tap]		= false;
+			_pressTypeAllowed[PressType.DoubleTap]	= false;
+			_pressTypeAllowed[PressType.Press]		= true;
+			_pressTypeAllowed[PressType.LongPress]	= false;
+			_pressTypeAllowed[PressType.Hold]		= true;
+			_pressTypeAllowed[PressType.LongHold]	= false;
+			_pressTypeAllowed[PressType.Release]	= false;
+			_renamePressToToggle = true;
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.Moonwalk:
+			_pressTypeKB = PressType.Hold;
+			_pressTypeGP = PressType.Hold;
+			_pressTypeAllowed[PressType.Tap]		= false;
+			_pressTypeAllowed[PressType.DoubleTap]	= false;
+			_pressTypeAllowed[PressType.Press]		= true;
+			_pressTypeAllowed[PressType.LongPress]	= false;
+			_pressTypeAllowed[PressType.Hold]		= true;
+			_pressTypeAllowed[PressType.LongHold]	= false;
+			_pressTypeAllowed[PressType.Release]	= false;
+			_renamePressToToggle = true;
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+		
+		case INPUT_VERB.EquipToggle:
+			_pressTypeAllowed[PressType.Tap]		= false;
+			_pressTypeAllowed[PressType.DoubleTap]	= false;
+			_pressTypeAllowed[PressType.Press]		= true;
+			_pressTypeAllowed[PressType.LongPress]	= false;
+			_pressTypeAllowed[PressType.Hold]		= true;
+			_pressTypeAllowed[PressType.LongHold]	= false;
+			_pressTypeAllowed[PressType.Release]	= false;
+			_renamePressToToggle = true;
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+		
+		case INPUT_VERB.VisorToggle:
+			_pressTypeAllowed[PressType.Tap]		= false;
+			_pressTypeAllowed[PressType.DoubleTap]	= false;
+			_pressTypeAllowed[PressType.Press]		= true;
+			_pressTypeAllowed[PressType.LongPress]	= false;
+			_pressTypeAllowed[PressType.Hold]		= true;
+			_pressTypeAllowed[PressType.LongHold]	= false;
+			_pressTypeAllowed[PressType.Release]	= false;
+			_renamePressToToggle = true;
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+		case INPUT_VERB.VisorCycle:
+			_pressTypeAllowed[PressType.Tap]		= true;
+			_pressTypeAllowed[PressType.DoubleTap]	= true;
+			_pressTypeAllowed[PressType.Press]		= true;
+			_pressTypeAllowed[PressType.LongPress]	= true;
+			_pressTypeAllowed[PressType.Hold]		= false;
+			_pressTypeAllowed[PressType.LongHold]	= false;
+			_pressTypeAllowed[PressType.Release]	= true;
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+		
+		case INPUT_VERB.RadialUIOpen:
+			_renamePressToToggle = true;
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+		//case INPUT_VERB.RadialUIUp: break;
+		//case INPUT_VERB.RadialUIDown: break;
+		//case INPUT_VERB.RadialUILeft: break;
+		//case INPUT_VERB.RadialUIRight: break;
+		
+		case INPUT_VERB.VisorUse:
+			_pressTypeAllowed[PressType.Tap]		= false;
+			_pressTypeAllowed[PressType.DoubleTap]	= false;
+			_pressTypeAllowed[PressType.Press]		= true;
+			_pressTypeAllowed[PressType.LongPress]	= false;
+			_pressTypeAllowed[PressType.Hold]		= true;
+			_pressTypeAllowed[PressType.LongHold]	= false;
+			_pressTypeAllowed[PressType.Release]	= false;
+			_renamePressToToggle = true;
+			_allowPressTypeChange = true;
+			_allowCombo = true;
+		break;
+		//case INPUT_VERB.VisorUp: break;
+		//case INPUT_VERB.VisorDown: break;
+		//case INPUT_VERB.VisorLeft: break;
+		//case INPUT_VERB.VisorRight: break;
 	}
-	if(i == INPUT_VERB.AimLock)
-	{
-		_comboTypeKB = ComboType.And;
-		_comboTypeGP = ComboType.And;
-	}
+	#endregion
 	
 	global.controlInput[i] = new ControlInput(i, _pressTypeKB, _comboTypeKB, _pressTypeGP, _comboTypeGP);
+	global.controlInput[i].pressTypeAllowed = _pressTypeAllowed;
+	global.controlInput[i].renamePressToToggle = _renamePressToToggle;
+	global.controlInput[i].allowPressTypeChange = _allowPressTypeChange;
+	global.controlInput[i].allowCombo = _allowCombo;
+	
 	global.control[i] = false;
 	global.controlPressed[i] = false;
 	global.controlValue[i] = 0;

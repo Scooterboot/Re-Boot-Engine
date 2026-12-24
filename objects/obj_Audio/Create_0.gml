@@ -30,7 +30,6 @@ function LoopedSong(_snd, _loopStart, _loopEnd) constructor
 	songID = _snd;
 	loopStart = _loopStart;
 	loopEnd = _loopEnd;
-	loopLength = loopEnd-loopStart;
 	
 	song = songID;
 	function PlaySong(priority = 1, loops = true)
@@ -46,43 +45,56 @@ function LoopedSong(_snd, _loopStart, _loopEnd) constructor
 	}
 	function IsPlaying() { return audio_is_playing(song); }
 	function StopSong() { audio_stop_sound(song); }
-	function PauseSong() { audio_pause_sound(song); }
-	function ResumeSong() { audio_resume_sound(song); }
 	function GetTrackPos() { return audio_sound_get_track_position(song); }
 	function SetTrackPos(time) { audio_sound_set_track_position(song,time); }
-	/*function Loop()
-	{
-		if(IsPlaying() && loopEnd > 0)
-		{
-			var songPos = GetTrackPos();
-			if(songPos >= loopEnd)
-			{
-				SetTrackPos(songPos-loopLength);
-			}
-		}
-	}*/
 	function Gain(level,time) { audio_sound_gain(song,level,time); }
 	function GetGain() { return audio_sound_get_gain(song); }
 	
-	gainSet = false;
-	function FadeStop(time)
+	gainSet_Pause = false;
+	function PauseSong()
 	{
-		if(IsPlaying())
+		if(self.IsPlaying())
 		{
-			if(!gainSet)
+			if(!gainSet_Pause)
 			{
-				Gain(-1,time);
-				gainSet = true;
+				self.Gain(-1,50);
+				gainSet_Pause = true;
 			}
-			if(GetGain() <= 0)
+			if(self.GetGain() <= 0)
 			{
-				StopSong();
-				gainSet = false;
+				audio_pause_sound(song);
+				gainSet_Pause = false;
 			}
 		}
 		else
 		{
-			gainSet = false;
+			gainSet_Pause = false;
+		}
+	}
+	function ResumeSong()
+	{
+		self.Gain(1,50);
+		audio_resume_sound(song);
+	}
+	gainSet_Stop = false;
+	function FadeStop(time)
+	{
+		if(self.IsPlaying())
+		{
+			if(!gainSet_Stop)
+			{
+				self.Gain(-1,time);
+				gainSet_Stop = true;
+			}
+			if(self.GetGain() <= 0)
+			{
+				self.StopSong();
+				gainSet_Stop = false;
+			}
+		}
+		else
+		{
+			gainSet_Stop = false;
 		}
 	}
 }

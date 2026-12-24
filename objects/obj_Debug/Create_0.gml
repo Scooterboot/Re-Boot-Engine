@@ -5,8 +5,8 @@ zoomTempFlag = false;
 fastforwardtoggle = false;
 defaultGameSpeed = game_get_speed(gamespeed_fps);
 
-entityOutlineSurf = surface_create(1,1);
-entityOutlineSurf2 = surface_create(1,1);
+entityOutlineSurf = noone;
+entityOutlineSurf2 = noone;
 
 stateText[State.Stand] =		"Stand";
 stateText[State.Elevator] =		"Elevator";

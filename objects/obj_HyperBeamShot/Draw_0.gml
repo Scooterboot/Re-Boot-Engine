@@ -90,9 +90,9 @@ if(fired < 4)
 	draw_sprite_ext(sSprt,firedFrame,scr_round(firedX),scr_round(firedY),1,1,0,c_white,1);
 	shader_reset();
 		
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	draw_sprite_ext(sprt_HyperBeamStartParticle_Glow,firedFrame,scr_round(firedX),scr_round(firedY),1,1,0,c_white,0.75);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 }
 
 if(!global.GamePaused())

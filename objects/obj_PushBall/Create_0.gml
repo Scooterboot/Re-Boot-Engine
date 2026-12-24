@@ -11,4 +11,4 @@ mBlocks[0].ignoredEntity = id;
 rotScale = 5;
 surfW = sprite_get_width(sprite_index) + 8;
 surfH = sprite_get_height(sprite_index) + 8;
-surf = surface_create(surfW*rotScale,surfH*rotScale);
+surf = noone;

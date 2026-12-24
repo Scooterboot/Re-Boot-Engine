@@ -1,5 +1,34 @@
 /// @description 
 
+switch(global.gamepadIconStyle)
+{
+	case UI_GamepadIconStyle.Switch:
+	{
+		global.gamepadType = INPUT_GAMEPAD_TYPE_SWITCH;
+		break;
+	}
+	case UI_GamepadIconStyle.XBox:
+	{
+		global.gamepadType = INPUT_GAMEPAD_TYPE_XBOX;
+		break;
+	}
+	case UI_GamepadIconStyle.PlayStation:
+	{
+		global.gamepadType = INPUT_GAMEPAD_TYPE_PS5;
+		break;
+	}
+	case UI_GamepadIconStyle.Generic:
+	{
+		global.gamepadType = INPUT_GAMEPAD_TYPE_UNKNOWN;
+		break;
+	}
+	default:
+	{
+		global.gamepadType = InputPlayerGetGamepadType();
+		break;
+	}
+}
+
 var _device = InputPlayerGetDevice();
 
 if(room == rm_MainMenu || room == rm_GameOver || room == rm_Disclaimer || global.GamePaused())
@@ -17,30 +46,29 @@ if(room == rm_MainMenu || room == rm_GameOver || room == rm_Disclaimer || global
 		
 		if(usingMouse)
 		{
-			bentoInputMode = BENTO_MODE_MOUSE;
+			global.bentoInputMode = BENTO_MODE_MOUSE;
 		}
 		else
 		{
-			bentoInputMode = BENTO_MODE_KEYBOARD;
+			global.bentoInputMode = BENTO_MODE_KEYBOARD;
 		}
 	}
 	else if (_device == INPUT_TOUCH)
 	{
-		bentoInputMode = BENTO_MODE_TOUCH;
+		global.bentoInputMode = BENTO_MODE_TOUCH;
 	}
 	else if (InputDeviceIsGamepad(_device))
 	{
-		bentoInputMode = BENTO_MODE_GAMEPAD;
+		global.bentoInputMode = BENTO_MODE_GAMEPAD;
 	}
-	BentoInputConfigureRetrigger(30,5,10,3);
 }
 
-updateText = false;
+global.updateText = false;
 if(_device != prevDevice)
 {
 	self.GetClusterIcons();
 	self.GetButtonIcons();
 	
-	updateText = true;
+	global.updateText = true;
 	prevDevice = _device;
 }

@@ -1,6 +1,6 @@
 /// @description scr_CorrectKeyboardString(key)
 /// @param key
-function scr_CorrectKeyboardString(argument0) {
+/*function scr_CorrectKeyboardString(argument0) {
 	switch(argument0)
 	{
 	    case vk_left:
@@ -108,3 +108,4 @@ function scr_CorrectKeyboardString(argument0) {
 
 
 }
+*/

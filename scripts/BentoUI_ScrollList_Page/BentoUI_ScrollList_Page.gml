@@ -1,5 +1,10 @@
 function BentoUI_ScrollList_Page(_width, _height, _gutter, _creatorUI, _parent = other) : BentoUI_Element(_width, _height, [], _creatorUI, _parent) constructor
 {
+	BentoLayoutSetResize(BENTO_RESIZE_NORMAL, BENTO_RESIZE_NORMAL);
+	BentoLayoutSetSize(_width, _height);
+	BentoLayoutSetMinSize(_width, _height);
+	BentoLayoutSetMaxSize(_width, _height);
+	
 	BentoLayoutList(BENTO_AXIS_Y, 0, 0);
 	BentoLayoutSetGutter(0, _gutter);
 	BentoLayoutSetPadding(0);

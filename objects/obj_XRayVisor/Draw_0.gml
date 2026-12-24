@@ -101,7 +101,7 @@ draw_vertex_colour(visorX+lengthdir_x(coneLength,coneDir + coneSpread),visorY+le
 draw_vertex_colour(visorX+lengthdir_x(coneLength,coneDir - coneSpread),visorY+lengthdir_y(coneLength,coneDir - coneSpread),0,0);
 draw_primitive_end();
 
-gpu_set_blendmode(bm_normal);
+bm_reset();
 
 draw_surface(alphaMask,0,0);
 
@@ -118,7 +118,7 @@ gpu_set_blendmode_ext(bm_inv_src_alpha, bm_src_colour);
 gpu_set_colorwriteenable(0,0,0,1);
 draw_surface(alphaMaskTemp,0,0);
 gpu_set_colorwriteenable(1,1,1,1);
-gpu_set_blendmode(bm_normal);
+bm_reset();
 surface_reset_target();
 
 // Second, breakables
@@ -141,7 +141,7 @@ draw_vertex_colour(visorX,visorY,0,0);
 draw_vertex_colour(visorX+lengthdir_x(coneLength,coneDir - coneSpread),visorY+lengthdir_y(coneLength,coneDir - coneSpread),0,0);
 draw_primitive_end();
 
-gpu_set_blendmode(bm_normal);
+bm_reset();
 surface_reset_target();
 
 // Third, outlines
@@ -191,7 +191,7 @@ draw_vertex_colour(visorX,visorY,0,0);
 draw_vertex_colour(visorX+lengthdir_x(coneLength,coneDir - coneSpread),visorY+lengthdir_y(coneLength,coneDir - coneSpread),0,0);
 draw_primitive_end();
 
-gpu_set_blendmode(bm_normal);
+bm_reset();
 surface_reset_target();
 
 
@@ -200,9 +200,9 @@ surface_reset_target();
 draw_surface(surfaceFrontTemp,camx,camy);
 draw_surface(breakMaskTemp,camx,camy);
 
-gpu_set_blendmode(bm_add);
+bm_set(bm_add);
 draw_surface_ext(outlineSurfTemp,camx,camy,1,1,0,c_ltgray,darkAlpha);
-gpu_set_blendmode(bm_normal);
+bm_reset();
 
 
 visorX = x;

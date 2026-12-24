@@ -19,23 +19,23 @@ if((up && image_yscale > 0) || (down && image_yscale < 0) || (right && image_xsc
 {
 	draw_sprite_ext(extSprt,_index+1,x,y,_xscale,_yscale,image_angle,c_white,1);
 	
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	draw_sprite_ext(extSprt,_index+1,x,y,_xscale,_yscale,image_angle,c_white,glowAlpha);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 }
 if((down && image_yscale > 0) || (up && image_yscale < 0))
 {
 	draw_sprite_ext(extSprt,_index+2,x,y,_xscale,_yscale,image_angle,c_white,1);
 	
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	draw_sprite_ext(extSprt,_index+2,x,y,_xscale,_yscale,image_angle,c_white,glowAlpha);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 }
 if((left && image_xscale > 0) || (right && image_xscale < 0))
 {
 	draw_sprite_ext(extSprt,_index+3,x,y,_xscale,_yscale,image_angle,c_white,1);
 	
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	draw_sprite_ext(extSprt,_index+3,x,y,_xscale,_yscale,image_angle,c_white,glowAlpha);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 }

@@ -16,7 +16,7 @@ cleanUp = true;
 
 function UpdateBentoEnviro(_environment)
 {
-	BentoSetMode(obj_UI_Controller.bentoInputMode, _environment);
+	BentoSetMode(global.bentoInputMode, _environment);
 	
 	if (BentoUsingPointer(_environment) && instance_exists(obj_Mouse))
 	{
@@ -46,7 +46,7 @@ footerText = [""];
 
 function UpdateText()
 {
-	if(updateText || obj_UI_Controller.updateText)
+	if(updateText || global.updateText)
 	{
 		for(var i = 0; i < array_length(headerTextRaw); i++)
 		{

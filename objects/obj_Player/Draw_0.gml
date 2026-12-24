@@ -31,7 +31,7 @@ for(var i = 0, len = ds_list_size(afterImageList); i < len; i++)
 	}
 }
 
-self.PreDrawPlayer(x,y,0,1);
+self.PreDrawPlayer(x,y,1);
 
 var gGlowMax = 1,//0.5,
 	gGlowCol = c_fuchsia,
@@ -65,7 +65,7 @@ if(gravGlowAlpha > 0 && !hurtflag)
 {
 	var alp = gravGlowAlpha;
 	gpu_set_fog(true,gGlowCol,0,0);
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	for(var i = 0; i < 360; i += 45)
 	{
 		for(var j = 1; j < gGlowNum; j++)
@@ -75,7 +75,7 @@ if(gravGlowAlpha > 0 && !hurtflag)
 			self.DrawPlayer(gx, gy, rotation, alp * 0.08);
 		}
 	}
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 	gpu_set_fog(false,0,0,0);
 }
 
@@ -95,7 +95,7 @@ if((state == State.Spark || state == State.BallSpark) && shineEnd > 0)
 }
 
 self.DrawPlayer(x,y,rotation,1);
-self.PostDrawPlayer(x,y,0,1);
+self.PostDrawPlayer(x,y,1);
 
 if(!global.GamePaused())
 {

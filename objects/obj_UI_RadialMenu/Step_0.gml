@@ -251,7 +251,7 @@ if(global.pauseState == PauseState.None || global.pauseState == PauseState.Radia
 		}
 		#endregion
 		
-		if(updateText || obj_UI_Controller.updateText)
+		if(updateText || global.updateText)
 		{
 			changeMenuScrib_L.overwrite(UI_InsertIconsIntoString(changeMenuText_L));
 			changeMenuScrib_R.overwrite(UI_InsertIconsIntoString(changeMenuText_R));

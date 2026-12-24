@@ -222,7 +222,7 @@ if(debug == 1)
 				var surfFX = x - surfCos*surfX - surfSin*surfY,
 					surfFY = y - surfCos*surfY + surfSin*surfX;
 				
-				bm_set_add();
+				bm_set(bm_add);
 				draw_surface_ext(this.entityOutlineSurf2, surfFX, surfFY, image_xscale,image_yscale,image_angle,c_white,0.5);
 				bm_reset();
 			}

@@ -35,9 +35,9 @@ if(surface_exists(surf))
 		sh = string_height(str),
 		col = make_color_rgb(72,168,56);
 
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	draw_rectangle_colour(oX - 2,oY - space - 1,oX + 256,oY - space + sh,col,c_black,c_black,col,false);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 	draw_set_color(c_black);
 	draw_text(oX + 1,oY - space + 1,str);
 	draw_set_color(c_white);
@@ -116,10 +116,10 @@ if(surface_exists(surf))
 		draw_set_color(c_white);
 	
 		var col2 = make_color_rgb(26,108,0);
-		gpu_set_blendmode(bm_add);
+		bm_set(bm_add);
 		draw_rectangle_color(-32,hh-height,(ww/2),hh,c_black,col2,col2,c_black,false);
 		draw_rectangle_color((ww/2),hh-height,ww+32,hh,col2,c_black,c_black,col2,false);
-		gpu_set_blendmode(bm_normal);
+		bm_reset();
 	
 		draw_set_color(c_black);
 		draw_text_ext((ww/2)+1,hh,tipStrg,9,ww);

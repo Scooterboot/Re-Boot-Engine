@@ -1,5 +1,9 @@
 /// @description 
 
+if(!surface_exists(palSurface))
+{
+	palSurface = surface_create(sprite_get_height(pal_Kraid),sprite_get_width(pal_Kraid));
+}
 if(surface_exists(palSurface))
 {
 	surface_copy(palSurface,0,0,creator.palSurface);
@@ -14,10 +18,6 @@ if(surface_exists(palSurface))
 	gpu_set_colorwriteenable(1,1,1,1);
 	
 	surface_reset_target();
-}
-else
-{
-	palSurface = surface_create(sprite_get_height(pal_Kraid),sprite_get_width(pal_Kraid));
 }
 
 chameleon_set_surface(palSurface);

@@ -12,7 +12,7 @@ bindingText = [
 "Scroll Up",
 "Scroll Down",
 
-"Start",
+"Start / Pause",
 "Menu - Accept",
 "Menu - Cancel",
 "Menu - Secondary",
@@ -70,6 +70,18 @@ comboText = [
 "& !",
 "XOR"
 ];
+comboDescName = [
+"OR",
+"AND",
+"AND NOT",
+"XOR"
+];
+comboDescTip = [
+"Detects if either binding is pressed",
+"Only detects if both bindings are pressed",
+"Only detects if the first binding is pressed and the second one isn't.",
+"Only detects if either binding is pressed, but not both.",
+];
 
 pressText = [
 "Tap",
@@ -80,5 +92,82 @@ pressText = [
 "Long Hold",
 "Release"
 ];
+pressText_Toggle = [
+"Tap",
+"Double Tap",
+"Toggle",
+"Long Press Toggle",
+"Hold",
+"Long Hold",
+"Release"
+];
 
 #endregion
+
+movementCategory = [
+INPUT_VERB.PlayerUp,
+INPUT_VERB.PlayerDown,
+INPUT_VERB.PlayerLeft,
+INPUT_VERB.PlayerRight,
+
+// Maneuvers
+INPUT_VERB.Jump,
+INPUT_VERB.Sprint,
+INPUT_VERB.Dodge,
+INPUT_VERB.InstaShield,
+
+// Morph
+INPUT_VERB.Morph,
+INPUT_VERB.BoostBall,
+INPUT_VERB.SpiderBall,
+];
+
+combatCategory = [
+INPUT_VERB.Fire,
+
+// Aiming
+INPUT_VERB.AimUp,
+INPUT_VERB.AimDown,
+INPUT_VERB.AimLock,
+INPUT_VERB.ReverseAim,
+INPUT_VERB.Moonwalk,
+];
+
+hudCategory = [
+// Equipment Control
+INPUT_VERB.EquipToggle,
+INPUT_VERB.RadialUIOpen,
+INPUT_VERB.RadialUIUp,
+INPUT_VERB.RadialUIDown,
+INPUT_VERB.RadialUILeft,
+INPUT_VERB.RadialUIRight,
+
+// Visor Control
+INPUT_VERB.VisorToggle,
+INPUT_VERB.VisorCycle,
+INPUT_VERB.VisorUp,
+INPUT_VERB.VisorDown,
+INPUT_VERB.VisorLeft,
+INPUT_VERB.VisorRight,
+];
+
+menuCategory = [
+INPUT_VERB.MenuUp,
+INPUT_VERB.MenuDown,
+INPUT_VERB.MenuLeft,
+INPUT_VERB.MenuRight,
+
+INPUT_VERB.Start,
+INPUT_VERB.MenuAccept,
+INPUT_VERB.MenuCancel,
+INPUT_VERB.MenuSecondary,
+INPUT_VERB.MenuTertiary,
+
+INPUT_VERB.MenuR1,
+INPUT_VERB.MenuR2,
+INPUT_VERB.MenuL1,
+INPUT_VERB.MenuL2,
+
+INPUT_VERB.MenuScrollUp,
+INPUT_VERB.MenuScrollDown
+];

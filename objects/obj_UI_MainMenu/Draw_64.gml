@@ -14,7 +14,7 @@ if(room == rm_MainMenu && (!instance_exists(obj_UI_SettingsMenu_Parent) || !flag
 		hh = global.resHeight;
 	
 	surface_set_target(obj_Display.surfUI);
-	bm_set_one();
+	bm_set_UIBlend1();
 	
 	if(state == UI_MMState.SettingsMenu)
 	{
@@ -74,7 +74,7 @@ if(room == rm_MainMenu && (!instance_exists(obj_UI_SettingsMenu_Parent) || !flag
 	
 	if(state == UI_MMState.MainMenu)
 	{
-		var _fSprt = sprt_UI_Footer2,
+		var _fSprt = sprt_UI_Footer,
 			_fH = sprite_get_height(_fSprt);
 		footerY = min(footerY+1, _fH);
 		
@@ -106,16 +106,19 @@ if(room == rm_MainMenu && (!instance_exists(obj_UI_SettingsMenu_Parent) || !flag
 		}
 		
 		var cw = 24;
-		var hh2 = sprite_get_height(sprt_UI_Header2);
-		draw_sprite_stretched_ext(sprt_UI_Header2,0, (ww-global.ogResWidth)/2-cw,0, global.ogResWidth+cw*2, hh2, c_white,1);
+		if(state == UI_MMState.SettingsMenu)
+		{
+			var hh2 = sprite_get_height(sprt_UI_Header);
+			draw_sprite_stretched_ext(sprt_UI_Header,0, (ww-global.ogResWidth)/2-cw,0, global.ogResWidth+cw*2, hh2, c_white,1);
+		}
 		
 		var _scrib = scribble(_headStr)
 			.starting_format(font_get_name(fnt_Menu),c_white)
 			.align(fa_center,fa_top);
 		draw_scribble_shadow(_scrib, scr_round(ww/2), 1);
 		
-		hh2 = sprite_get_height(sprt_UI_Footer2);
-		draw_sprite_stretched_ext(sprt_UI_Footer2,0, (ww-global.ogResWidth)/2-cw,hh-hh2, global.ogResWidth+cw*2, hh2, c_white,1);
+		var hh2 = sprite_get_height(sprt_UI_Footer);
+		draw_sprite_stretched_ext(sprt_UI_Footer,0, (ww-global.ogResWidth)/2-cw,hh-hh2, global.ogResWidth+cw*2, hh2, c_white,1);
 		
 		_scrib = scribble(_footStr)
 		.starting_format(font_get_name(fnt_GUI_Small),c_white)
@@ -137,11 +140,8 @@ if(room == rm_MainMenu && (!instance_exists(obj_UI_SettingsMenu_Parent) || !flag
 }
 else if(screenFade > 0)
 {
-	var ww = global.resWidth,
-		hh = global.resHeight;
-	
 	surface_set_target(obj_Display.surfUI);
-	bm_set_one();
+	bm_set_UIBlend1();
 	
 	BentoDrawClear(, screenFade);
 	

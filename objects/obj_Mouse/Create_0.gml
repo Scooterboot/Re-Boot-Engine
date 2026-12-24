@@ -5,7 +5,7 @@ velY = 0;
 velInit = 3;
 
 mouseGlow = 0;
-mouseGlowSurf = surface_create(11,15);
+mouseGlowSurf = noone;
 
 hide = true;
 image_alpha = 0;

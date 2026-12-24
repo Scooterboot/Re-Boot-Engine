@@ -1,6 +1,6 @@
 /// @description scr_CorrectGamepadString(button)
 /// @param button
-function scr_CorrectGamepadString(argument0) {
+/*function scr_CorrectGamepadString(argument0) {
 	switch(argument0)
 	{
 	    case gp_face1:
@@ -60,3 +60,4 @@ function scr_CorrectGamepadString(argument0) {
 
 
 }
+*/

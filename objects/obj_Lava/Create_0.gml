@@ -18,13 +18,17 @@ ambSnd[0] = amb_LavaAmbiance_0;
 ambSnd[1] = amb_LavaAmbiance_1;
 ambSnd[2] = amb_LavaAmbiance_2;
 
-lavaSurface = surface_create(SurfWidth2(),SurfHeight2());
+lavaSurface = noone;
 
 extraDistH = 32;
-finalSurface = surface_create(SurfWidth(), SurfHeight() + extraDistH);
+finalSurface = noone;
 
 function LavaSurface()
 {
+	if(!surface_exists(lavaSurface))
+	{
+		lavaSurface = surface_create(SurfWidth2(),SurfHeight2());
+	}
 	if(surface_exists(lavaSurface))
 	{
 		var pos = SurfPos();
@@ -35,13 +39,6 @@ function LavaSurface()
 		
 		draw_sprite_ext(sprite_index,1+scr_floor(imgIndex),(x-pos.X)+posX-spriteW/2,y-pos.Y,image_xscale+2,image_yscale+1,0,c_white,1);
 		
-		surface_reset_target();
-	}
-	else
-	{
-		lavaSurface = surface_create(SurfWidth2(),SurfHeight2());
-		surface_set_target(lavaSurface);
-		draw_clear_alpha(c_black,0);
 		surface_reset_target();
 	}
 }

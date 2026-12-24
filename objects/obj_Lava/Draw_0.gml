@@ -12,7 +12,7 @@ var pos = self.SurfPos();
 var fAlpha = alpha*image_alpha;
 
 draw_set_alpha(gradAlpha);
-gpu_set_blendmode(bm_add);
+bm_set(bm_add);
 
 var ltop = 32,
 	lbot = clamp(self.bb_bottom()-self.bb_top(), 32, 64);
@@ -36,7 +36,7 @@ draw_set_color(lavaColor);
 draw_rectangle(self.bb_left(),self.bb_top(),self.bb_right()+1,self.bb_bottom()+1,0);
 draw_set_color(c_white);
 
-gpu_set_blendmode(bm_normal);
+bm_reset();
 draw_set_alpha(1);
 
 if(!global.GamePaused())
@@ -46,6 +46,10 @@ if(!global.GamePaused())
 
 self.LavaSurface();
 
+if(!surface_exists(finalSurface))
+{
+	finalSurface = surface_create(SurfWidth(), SurfHeight() + extraDistH);
+}
 if(surface_exists(finalSurface))
 {
 	surface_resize(finalSurface, self.SurfWidth(), self.SurfHeight() + extraDistH);
@@ -98,23 +102,16 @@ if(surface_exists(finalSurface))
 			draw_vertex_colour(visorX-px+lengthdir_x(500,coneDir - coneSpread),visorY-py+lengthdir_y(500,coneDir - coneSpread),0,0);
 			draw_primitive_end();
 
-			gpu_set_blendmode(bm_normal);
+			bm_reset();
 		}
 	}
 	
-	gpu_set_blendmode(bm_add);
+	bm_set(bm_add);
 	//draw_surface_ext(lavaSurface,-spriteW/2,extraDistH,1,1,0,c_white,fAlpha);
 	self.DrawDistortSurf(lavaSurface,-spriteW/2,extraDistH,fAlpha);
-	gpu_set_blendmode(bm_normal);
+	bm_reset();
 	
 	surface_reset_target();
 	
 	draw_surface_ext(finalSurface,pos.X,pos.Y-extraDistH,1,1,0,image_blend,image_alpha);
-}
-else
-{
-	finalSurface = surface_create(SurfWidth(), SurfHeight() + extraDistH);
-	surface_set_target(finalSurface);
-	draw_clear_alpha(c_black,0);
-	surface_reset_target();
 }

@@ -1,6 +1,6 @@
 /// @description scr_GetButtonSprtIndex
 /// @param button
-function scr_GetButtonSprtIndex() {
+/*function scr_GetButtonSprtIndex() {
 
 	var button = argument[0];
 
@@ -8,3 +8,4 @@ function scr_GetButtonSprtIndex() {
 
 
 }
+*/

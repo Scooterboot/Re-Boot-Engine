@@ -13,16 +13,20 @@ imgIndex = 0;
 waterColor = merge_color(c_aqua,c_blue,0.85);
 waterColorAlpha = 0.25;
 
-waterSurface = surface_create(SurfWidth2(),SurfHeight2());
-waterSurfaceRefractGlow = surface_create(SurfWidth2(),SurfHeight2());
-waterSurfaceRefractMask = surface_create(SurfWidth2(),SurfHeight2());
-waterSurfaceRefract = surface_create(SurfWidth2(),SurfHeight2());
+waterSurface = noone;
+waterSurfaceRefractGlow = noone;
+waterSurfaceRefractMask = noone;
+waterSurfaceRefract = noone;
 
-finalSurface = surface_create(SurfWidth(),SurfHeight());
+finalSurface = noone;
 
 #region WaterSurface
 function WaterSurface()
 {
+	if(!surface_exists(waterSurface))
+	{
+		waterSurface = surface_create(SurfWidth2(),SurfHeight2());
+	}
 	if(surface_exists(waterSurface))
 	{
 		var pos = SurfPos();
@@ -35,18 +39,15 @@ function WaterSurface()
 		
 		surface_reset_target();
 	}
-	else
-	{
-		waterSurface = surface_create(SurfWidth2(),SurfHeight2());
-		surface_set_target(waterSurface);
-		draw_clear_alpha(c_black,0);
-		surface_reset_target();
-	}
 }
 #endregion
 #region GlowSurface
 function GlowSurface()
 {
+	if(!surface_exists(waterSurfaceRefractGlow))
+	{
+		waterSurfaceRefractGlow = surface_create(SurfWidth2(),SurfHeight2());
+	}
 	if(surface_exists(waterSurfaceRefractGlow))
 	{
 		var pos = SurfPos();
@@ -60,18 +61,15 @@ function GlowSurface()
 		
 		surface_reset_target();
 	}
-	else
-	{
-		waterSurfaceRefractGlow = surface_create(SurfWidth2(),SurfHeight2());
-		surface_set_target(waterSurfaceRefractGlow);
-		draw_clear_alpha(c_black,0);
-		surface_reset_target();
-	}
 }
 #endregion
 #region MaskSurface
 function MaskSurface()
 {
+	if(!surface_exists(waterSurfaceRefractMask))
+	{
+		waterSurfaceRefractMask = surface_create(SurfWidth2(),SurfHeight2());
+	}
 	if(surface_exists(waterSurfaceRefractMask))
 	{
 		var pos = SurfPos();
@@ -89,18 +87,15 @@ function MaskSurface()
 		
 		surface_reset_target();
 	}
-	else
-	{
-		waterSurfaceRefractMask = surface_create(SurfWidth2(),SurfHeight2());
-		surface_set_target(waterSurfaceRefractMask);
-		draw_clear_alpha(c_black,0);
-		surface_reset_target();
-	}
 }
 #endregion
 #region Refract Surface
 function RefractSurface()
 {
+	if(!surface_exists(waterSurfaceRefract))
+	{
+		waterSurfaceRefract = surface_create(SurfWidth2(),SurfHeight2());
+	}
 	if(surface_exists(waterSurfaceRefract))
 	{
 		var pos = SurfPos();
@@ -117,13 +112,6 @@ function RefractSurface()
 
 		gpu_set_colorwriteenable(1,1,1,1);
 		
-		surface_reset_target();
-	}
-	else
-	{
-		waterSurfaceRefract = surface_create(SurfWidth2(),SurfHeight2());
-		surface_set_target(waterSurfaceRefract);
-		draw_clear_alpha(c_black,0);
 		surface_reset_target();
 	}
 }

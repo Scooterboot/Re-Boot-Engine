@@ -52,11 +52,6 @@ if(global.musicVolume > 0)
 		{
 			global.musCurrent.PlaySong();
 		}
-		else
-		{
-			global.musCurrent.Gain(1,0);
-			//global.musCurrent.Loop();
-		}
 	}
 		
 	if(playIntroFanfare)

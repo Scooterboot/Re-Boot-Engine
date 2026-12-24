@@ -1,3 +1,8 @@
+
+if(!surface_exists(transSurf))
+{
+    transSurf = surface_create(ceil(global.zoomResWidth),ceil(global.zoomResHeight));
+}
 if(surface_exists(transSurf))
 {
 	surface_resize(transSurf,ceil(global.zoomResWidth),ceil(global.zoomResHeight));
@@ -12,7 +17,7 @@ if(surface_exists(transSurf))
         {
 			var col = c_lime;
 			gpu_set_fog(true,col,0,0);
-			gpu_set_blendmode(bm_add);
+			bm_set(bm_add);
 			for(var i = 0; i < 360; i += 45)
 			{
 				for(var j = 1; j < 3; j++)
@@ -22,12 +27,12 @@ if(surface_exists(transSurf))
 					DrawPlayer(gx,gy,rotation,0.5*(1/6));
 				}
 			}
-			gpu_set_blendmode(bm_normal);
+			bm_reset();
 			gpu_set_fog(false,0,0,0);
 			
 			DrawPlayer(sx,sy,rotation,1);
 			
-			PostDrawPlayer(sx,sy,0,1);
+			PostDrawPlayer(sx,sy,1);
         }
     }
 	
@@ -37,11 +42,4 @@ if(surface_exists(transSurf))
 	gpu_set_blendenable(false);
     draw_surface_ext(transSurf,global.cameraX,global.cameraY,1,1,0,c_white,1);
 	gpu_set_blendenable(true);
-}
-else
-{
-    transSurf = surface_create(ceil(global.zoomResWidth),ceil(global.zoomResHeight));
-    surface_set_target(transSurf);
-    draw_clear_alpha(c_black,1);
-    surface_reset_target();
 }

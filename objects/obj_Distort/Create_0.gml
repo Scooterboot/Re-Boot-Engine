@@ -59,9 +59,9 @@ function UpdateSurface()
 	
 	if(!surface_exists(surf))
 	{
-		surf = surface_create(_width,_height);
+		surf = surface_create(_width,_height, surface_rg8unorm);
 	}
-	else
+	if(surface_exists(surf))
 	{
 		surface_resize(surf,_width,_height);
 		surface_set_target(surf);
@@ -87,9 +87,9 @@ function UpdateSurface()
 		
 	if(!surface_exists(surf2))
 	{
-		surf2 = surface_create(_width,_height);
+		surf2 = surface_create(_width,_height, surface_rg8unorm);
 	}
-	else if(surface_exists(surf))
+	if(surface_exists(surf2) && surface_exists(surf))
 	{
 		surface_resize(surf2,_width,_height);
 		surface_set_target(surf2);
@@ -124,7 +124,7 @@ function Draw()
 	{
 		appSurf = surface_create(_width,_height);
 	}
-	else
+	if(surface_exists(appSurf))
 	{
 		surface_resize(appSurf,_width,_height);
 		surface_set_target(appSurf);
@@ -139,7 +139,7 @@ function Draw()
 	{
 		finalSurf = surface_create(_width,_height);
 	}
-	else if(surface_exists(surf2) && surface_exists(appSurf))
+	if(surface_exists(finalSurf) && surface_exists(surf2) && surface_exists(appSurf))
 	{
 		surface_resize(finalSurf,_width,_height);
 		surface_set_target(finalSurf);

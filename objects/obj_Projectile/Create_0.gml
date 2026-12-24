@@ -327,17 +327,6 @@ function entity_collision(listNum)
 				var isSolid = true;
 				if(canBeReflected && tileCollide && type != ProjType.Bomb && array_contains(doorOpenType, true))
 				{
-					if(object_is_ancestor(block.object_index,obj_DoorHatch))
-					{
-						if(!block.unlocked ||
-						(!doorOpenType[DoorOpenType.Beam] && block.object_index == obj_DoorHatch_Blue) ||
-						(!doorOpenType[DoorOpenType.Missile] && block.object_index == obj_DoorHatch_Missile) ||
-						(!doorOpenType[DoorOpenType.SMissile] && block.object_index == obj_DoorHatch_Super) ||
-						(!doorOpenType[DoorOpenType.PBomb] && block.object_index == obj_DoorHatch_Power))
-						{
-							isSolid = false;
-						}
-					}
 					if(instance_exists(lastReflec) && block == lastReflec)
 					{
 						isSolid = false;

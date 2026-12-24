@@ -196,9 +196,9 @@ if(room != rm_MainMenu && instance_exists(obj_Player))
 					}
 					if(invPos == i && invPosX == 0)
 					{
-						gpu_set_blendmode(bm_add);
+						bm_set(bm_add);
 						draw_sprite_ext(sprt_Sub_ItemNav_Box,!enabled,iBoxX,iBoxY,1,1,0,c_white,selectorAlpha*1.25);
-						gpu_set_blendmode(bm_normal);
+						bm_reset();
 						if(!isEquip)
 						{
 							draw_sprite_ext(sprt_Sub_ItemNav_Dot,0,iBoxX+2,iBoxY+2,1,1,0,c_white,1);
@@ -277,9 +277,9 @@ if(room != rm_MainMenu && instance_exists(obj_Player))
 					draw_sprite_ext(sprt_Sub_ItemDot,!enabled,iBoxX-71,iBoxY+2,1,1,0,c_white,1);
 					if(invPos == i && invPosX == 1)
 					{
-						gpu_set_blendmode(bm_add);
+						bm_set(bm_add);
 						draw_sprite_ext(sprt_Sub_ItemNav_Box,!enabled,iBoxX,iBoxY,-1,1,0,c_white,selectorAlpha*1.25);
-						gpu_set_blendmode(bm_normal);
+						bm_reset();
 						draw_sprite_ext(sprt_Sub_ItemNav_Dot,0,iBoxX-71,iBoxY+2,1,1,0,c_white,1);
 						draw_sprite_ext(sprt_Sub_ItemNav_Dot,1,iBoxX-71,iBoxY+2,1,1,0,c_white,(1-selectorAlpha)*1.25);
 					}

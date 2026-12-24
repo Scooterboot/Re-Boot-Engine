@@ -1,5 +1,5 @@
 surface_set_target(obj_Display.surfUI);
-bm_set_one();
+bm_set_UIBlend1();
 
 var vx = 0,//camera_get_view_x(view_camera[0]),
 	vy = 0,//camera_get_view_y(view_camera[0]),
@@ -45,5 +45,5 @@ draw_rectangle(vx,vy,vx+vw,vy+vh,false);
 draw_set_alpha(1);
 draw_set_color(c_white);
 
-gpu_set_blendmode(bm_normal);
+bm_reset();
 surface_reset_target();

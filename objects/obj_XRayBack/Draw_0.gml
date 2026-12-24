@@ -49,7 +49,7 @@ else
 		draw_primitive_end();
 		
 		gpu_set_colorwriteenable(1,1,1,1);
-		gpu_set_blendmode(bm_normal);
+		bm_reset();
 		*/
 		surface_reset_target();
 		
@@ -85,12 +85,12 @@ else
 			backAlphaNum = 1;
 		}
 		
-		gpu_set_blendmode(bm_add);
+		bm_set(bm_add);
 		draw_primitive_begin(pr_trianglelist);
 		draw_vertex_colour(visorX,visorY,c_dkgray,backAlpha*0.5);
 		draw_vertex_colour(visorX+lengthdir_x(coneLength,coneDir + coneSpread),visorY+lengthdir_y(coneLength,coneDir + coneSpread),c_dkgray,0);
 		draw_vertex_colour(visorX+lengthdir_x(coneLength,coneDir - coneSpread),visorY+lengthdir_y(coneLength,coneDir - coneSpread),c_dkgray,0);
 		draw_primitive_end();
-		gpu_set_blendmode(bm_normal);
+		bm_reset();
 	}
 }
