@@ -11,7 +11,7 @@ if(!surface_exists(finalAppSurf))
 {
 	finalAppSurf = surface_create(screenW,screenH);
 }
-if(surface_exists(finalAppSurf))
+if(surface_exists(finalAppSurf) && alarm[0] <= 0 && alarm[1] <= 0 && alarm[2] <= 0)
 {
 	surface_resize(finalAppSurf,screenW,screenH);
 	surface_set_target(finalAppSurf);

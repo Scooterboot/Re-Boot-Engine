@@ -237,8 +237,10 @@ if(room != rm_MainMenu && instance_exists(obj_Player))
 						var width = sprite_get_width(_sprt);
 						var height = sprite_get_height(_sprt);
 				
-						var x2 = xx-1, y2 = _meterY,
-							ww = width+1, hh = height;
+						x2 = xx-1;
+						y2 = _meterY;
+						ww = width+1;
+						hh = height;
 						draw_set_color(bgCol);
 						draw_set_alpha(bgAlph);
 						draw_rectangle(x2, y2, x2+ww+1, y2+hh+1, false);
@@ -358,8 +360,10 @@ if(room != rm_MainMenu && instance_exists(obj_Player))
 							width = sprite_get_width(sprInd),
 							height = sprite_get_height(sprInd);
 				
-						var x2 = xx-1, y2 = _meterY,
-							ww = (width-1)*dodgeChargeCells+2, hh = height;
+						x2 = xx-1;
+						y2 = _meterY;
+						ww = (width-1)*dodgeChargeCells+2;
+						hh = height;
 						draw_set_color(bgCol);
 						draw_set_alpha(bgAlph);
 						draw_rectangle(x2, y2, x2+ww+1, y2+hh+1, false);

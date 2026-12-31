@@ -6,11 +6,14 @@ var ww = global.resWidth,
 	hh = global.resHeight,
 	this = id;
 
+var _mainElement = new BentoUI_Spacer(mainLayer);
+BentoLayoutSetResize(BENTO_RESIZE_INFLATE, BENTO_RESIZE_INFLATE, _mainElement);
+BentoLayoutList(BENTO_AXIS_Y, 0.5, 0.5, _mainElement);
+
 var _lW = ww2-16,
 	_lH = hh-26;
-var _mainList = new BentoUI_ScrollList_Page(_lW, _lH, 2, this, mainLayer);
-BentoSetOrigin(0.5, 0, _mainList);
-BentoSetPosition(ww/2, 13,, _mainList);
+var _mainList = new BentoUI_ScrollList_Page(_lW, _lH, 2, this, _mainElement);
+BentoSetOrigin(0.5, 0.5, _mainList);
 
 var _space = new BentoUI_Spacer(_mainList);
 BentoLayoutSetSize(,4,_space);
@@ -40,7 +43,7 @@ var _first = undefined, _last = undefined;
 	{
 		with(obj_Display)
 		{
-			if(global.resScale >= 1)
+			if(global.resScale >= 1 && global.windowMode == 0)
 			{
 				screenScale = global.resScale;
 				window_set_size(global.resWidth*screenScale,global.resHeight*screenScale);
@@ -55,11 +58,12 @@ var _first = undefined, _last = undefined;
 	_btn = new BentoUI_Stepper(BentoRef(global, "resScale"),0,global.maxResScale,,,,_btnFunc,_lW/2,11,_btnText,this,_pnl);
 	_btn.getText = method(_btn, function(n)
 	{
+		var _text = _GetText()[0];
 		if(n > 0)
 		{
-			return string(n) + _GetText()[1] + " ("+string(global.resWidth*obj_Display.screenScale)+"x"+string(global.resHeight*obj_Display.screenScale)+")";
+			_text = string(n) + _GetText()[1];
 		}
-		return _GetText()[0];
+		return _text + " ("+string(global.resWidth*obj_Display.screenScale)+"x"+string(global.resHeight*obj_Display.screenScale)+")";
 	});
 	
 	_pnlText = "ASPECT RATIO";
@@ -68,15 +72,18 @@ var _first = undefined, _last = undefined;
 	{
 		with(obj_Display)
 		{
-			global.resWidth = global.ogResWidth;
-			if(global.widescreenEnabled)
+			if(global.resScale >= 1 && global.windowMode == 0)
 			{
-				global.resWidth = global.wideResWidth;
+				global.resWidth = global.ogResWidth;
+				if(global.widescreenEnabled)
+				{
+					global.resWidth = global.wideResWidth;
+				}
+				
+				window_set_size(global.resWidth*screenScale,global.resHeight*screenScale);
+				window_center();
+				alarm[0] = 10;
 			}
-			
-			window_set_size(global.resWidth*screenScale,global.resHeight*screenScale);
-			window_center();
-			alarm[0] = 10;
 		}
 		
 		global.saveSettings_Display();

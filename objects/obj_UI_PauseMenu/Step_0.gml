@@ -69,11 +69,11 @@ else
 
 if(BentoEnvironmentExists(environment) && canPause && pause && screenFade >= 1 && !loadGame && !endGame)
 {
-	if(!screenSelect && !instance_exists(obj_UI_SettingsMenu_Parent))
+	if(!screenSelect && (!instance_exists(obj_UI_SettingsMenu_Parent) || obj_UI_SettingsMenu_Parent.screenFade < 1))
 	{
 		if(screenSelectAnim < 1)
 		{
-			self.UpdateBentoEnviro(environment);
+			self.UpdateBentoEnviro(environment, instance_exists(obj_UI_SettingsMenu_Parent));
 		}
 		
 		var canChangeMenu = true;

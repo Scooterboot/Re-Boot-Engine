@@ -10,13 +10,13 @@ if(room == rm_MainMenu)
 	{
 		environment = BentoEnvironmentCreate(mainMenuEnviro);
 	}
-	if(BentoEnvironmentExists(environment) && !instance_exists(obj_UI_SettingsMenu_Parent))
+	if(BentoEnvironmentExists(environment) && (!instance_exists(obj_UI_SettingsMenu_Parent) || obj_UI_SettingsMenu_Parent.screenFade < 1))
 	{
 		activeState = UI_ActiveState.Active;
 		
 		if(state == targetState)
 		{
-			self.UpdateBentoEnviro(environment);
+			self.UpdateBentoEnviro(environment, instance_exists(obj_UI_SettingsMenu_Parent));
 			screenFade = max(screenFade-screenFadeRate,0);
 		}
 	

@@ -118,18 +118,19 @@ function CreateSettingsMenu()
 		this = id;
 	
 	var _mainElement = new BentoUI_Spacer(BentoLayerCreate(settingsMenuLayer, environment));
-	with(_mainElement)
-	{
-		BentoLayoutSetGutter(0, 3);
-		BentoLayoutSetResize(BENTO_RESIZE_INFLATE, BENTO_RESIZE_INFLATE);
-		BentoLayoutList(BENTO_AXIS_Y, 0, 0.5);
-		BentoSetOffset(ww/2-76);
-	}
+	BentoLayoutSetResize(BENTO_RESIZE_INFLATE, BENTO_RESIZE_INFLATE, _mainElement);
+	BentoLayoutList(BENTO_AXIS_Y, 0.5, 0.5, _mainElement);
 	
 	var btn = [],
 		btnFunc = [],
 		btnW = 152,
 		btnH = 11;
+	
+	_mainElement = new BentoUI_Spacer(_mainElement);
+	BentoLayoutSetGutter(0, 3, _mainElement);
+	BentoLayoutSetSize(btnW, undefined, _mainElement);
+	BentoLayoutList(BENTO_AXIS_Y, 0, 0.5, _mainElement);
+	BentoSetOrigin(0.5, 0.5, _mainElement);
 	
 	btnFunc[0] = function()
 	{

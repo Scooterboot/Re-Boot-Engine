@@ -120,6 +120,7 @@ function SetScreenSizes()
 }
 self.SetScreenSizes();
 
+display_reset(0, global.vsync);
 global.SetWindow = function()
 {
 	if(global.windowMode == 0)
@@ -133,24 +134,20 @@ global.SetWindow = function()
 	}
 	if(global.windowMode == 1)
 	{
-		window_enable_borderless_fullscreen(true);
-		window_set_fullscreen(true);
+		window_set_fullscreen(false);
+		window_enable_borderless_fullscreen(false);
 		
-		window_set_size(display_get_width(),display_get_height());
+		obj_Display.alarm[1] = 10;
 	}
 	if(global.windowMode == 2)
 	{
+		window_set_fullscreen(false);
 		window_enable_borderless_fullscreen(false);
-		window_set_fullscreen(true);
 		
-		window_set_size(display_get_width(),display_get_height());
+		obj_Display.alarm[2] = 10;
 	}
 }
 global.SetWindow();
-display_reset(0, global.vsync);
-window_set_size(global.resWidth*screenScale,global.resHeight*screenScale);
-window_center();
-alarm[0] = 10;
 
 global.screenX = (window_get_width() - (global.resWidth*screenScale)) / 2;
 global.screenY = (window_get_height() - (global.resHeight*screenScale)) / 2;
