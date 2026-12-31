@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"BentoUI_SettingsOptLabel",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"BentoUI_SettingsOptLabel",
+  "parent":{
+    "name":"SettingsMenu",
+    "path":"folders/Scripts/UI/BentoStructs/SettingsMenu.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -21,7 +21,7 @@ function BentoUI_InvItemButton(_dir, _itemInd, _rawText = [], _creatorUI, _paren
 	eventDraw = function()
 	{
 		var _bentoSide = (dir == -1) ? bentoRight : bentoLeft,
-			_text = getText();
+			_text = getText(0);
 		
 		var enabled = (instance_exists(obj_Player) && obj_Player.item[itemIndex]),
 			_textCol = enabled ? c_white : c_gray,

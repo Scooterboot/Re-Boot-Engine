@@ -215,12 +215,10 @@ function DrawLimb(_name, _sprt, _bone, _bone2 = pointer_null) constructor
 				surface_set_target(limbSurf2);
 				draw_clear_alpha(c_black,0);
 			
-				var shd = sh_better_scaling_5xbrc;
+				var shd = shd_RotSprite_5xbrc;
 				shader_set(shd);
 			    shader_set_uniform_f(shader_get_uniform(shd, "texel_size"), 1 / surface_get_width(limbSurf), 1 / surface_get_height(limbSurf));
 			    shader_set_uniform_f(shader_get_uniform(shd, "texture_size"), surface_get_width(limbSurf), surface_get_height(limbSurf));
-			    shader_set_uniform_f(shader_get_uniform(shd, "color"), 1, 1, 1, 1);
-			    shader_set_uniform_f(shader_get_uniform(shd, "color_to_make_transparent"), 0, 0, 0);
 				
 				draw_surface_ext(limbSurf,0,0,rotScale,rotScale,0,c_white,1);
 				shader_reset();

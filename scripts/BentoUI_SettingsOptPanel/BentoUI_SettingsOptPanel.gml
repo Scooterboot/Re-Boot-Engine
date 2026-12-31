@@ -1,5 +1,10 @@
-function BentoUI_SettingsOptPanel(_width, _height, _rawText = [], _creatorUI, _parent = other) : BentoUI_Element(_width, _height, _rawText, _creatorUI, _parent) constructor
+function BentoUI_SettingsOptPanel(_width, _height, _gutter = 1, _rawText = [], _creatorUI, _parent = other) : BentoUI_Element(_width, _height, _rawText, _creatorUI, _parent) constructor
 {
+	BentoLayoutList(BENTO_AXIS_X, 1, 0);
+	BentoLayoutSetGutter(_gutter);
+	
+	textAlignX = fa_left;
+	
 	eventDraw = function()
 	{
 		var _imgInd = 1;
@@ -22,7 +27,7 @@ function BentoUI_SettingsOptPanel(_width, _height, _rawText = [], _creatorUI, _p
 		
 		BentoDrawSprite(sprt_UI_OptPanel, _imgInd);
 		
-		textAlignX = fa_left;
-		drawText(textColor);
+		
+		drawText(,textColor);
 	}
 }

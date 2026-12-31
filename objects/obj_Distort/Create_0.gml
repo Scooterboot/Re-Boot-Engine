@@ -116,7 +116,9 @@ function Draw()
 		exit;
 	}
 	var camX = global.cameraX,
-		camY = global.cameraY;
+		camY = global.cameraY,
+		camW = global.cameraWidth,
+		camH = global.cameraHeight;
 	var surfX = (right < left) ? right : left,
 		surfY = (bottom < top) ? bottom : top;
 	
@@ -130,7 +132,7 @@ function Draw()
 		surface_set_target(appSurf);
 	
 		gpu_set_blendenable(false);
-		draw_surface_ext(application_surface,-(surfX-camX),-(surfY-camY),1,1,0,c_white,1);
+		draw_surface_stretched_ext(application_surface,-(surfX-camX),-(surfY-camY),camW,camH,c_white,1);
 		gpu_set_blendenable(true);
 	
 		surface_reset_target();

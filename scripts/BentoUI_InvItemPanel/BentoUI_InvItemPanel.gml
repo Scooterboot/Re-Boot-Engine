@@ -19,7 +19,7 @@ function BentoUI_InvItemPanel(_dir, _iconSprt, _iconInd, _rawText = [], _creator
 	
 	eventDraw = function()
 	{
-		var _scrib = ScribbleJr(getText(), (dir == -1) ? fa_right : fa_left, fa_top, fnt_GUI_Small);
+		var _scrib = ScribbleJr(getText(0), (dir == -1) ? fa_right : fa_left, fa_top, fnt_GUI_Small);
 		
 		var _sprt = sprt_UI_InvItem_Header,
 			_x = (dir == -1) ? bentoRight : bentoLeft;

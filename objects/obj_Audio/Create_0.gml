@@ -71,6 +71,13 @@ function LoopedSong(_snd, _loopStart, _loopEnd) constructor
 			gainSet_Pause = false;
 		}
 	}
+	function HardPause()
+	{
+		if(self.IsPlaying())
+		{
+			audio_pause_sound(song);
+		}
+	}
 	function ResumeSong()
 	{
 		self.Gain(1,50);

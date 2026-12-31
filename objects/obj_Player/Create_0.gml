@@ -5105,12 +5105,10 @@ function UpdatePlayerSurface(_palSurface)
 		surface_set_target(playerSurf2);
 		draw_clear_alpha(c_black,0);
 		
-		var shd = sh_better_scaling_5xbrc;
+		var shd = shd_RotSprite_5xbrc;
 		shader_set(shd);
-	    shader_set_uniform_f(shader_get_uniform(shd, "texel_size"), 1 / surface_get_width(playerSurf), 1 / surface_get_height(playerSurf));
-	    shader_set_uniform_f(shader_get_uniform(shd, "texture_size"), surface_get_width(playerSurf), surface_get_height(playerSurf));
-	    shader_set_uniform_f(shader_get_uniform(shd, "color"), 1, 1, 1, 1);
-	    shader_set_uniform_f(shader_get_uniform(shd, "color_to_make_transparent"), 0, 0, 0);
+		shader_set_uniform_f(shader_get_uniform(shd, "texel_size"), 1 / surface_get_width(playerSurf), 1 / surface_get_height(playerSurf));
+		shader_set_uniform_f(shader_get_uniform(shd, "texture_size"), surface_get_width(playerSurf), surface_get_height(playerSurf));
 		
 		draw_surface_ext(playerSurf,0,0,rotScale,rotScale,0,c_white,1);
 		shader_reset();

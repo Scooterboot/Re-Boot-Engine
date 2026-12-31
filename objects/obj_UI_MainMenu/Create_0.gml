@@ -90,8 +90,6 @@ function CreateMainMenu()
 	for(var i = 0; i < array_length(mainMenuText); i++)
 	{
 		btn[i] = new BentoUI_Button(btnFunc[i], btnW, btnH, mainMenuText[i], this, _mainElement);
-		btn[i].sprtAlpha = 0.75;
-		btn[i].sprtSelectAlpha = 0.85;
 		
 		BentoAnimPlayBuildIn(7,2*i, 0,4,1,1, 0,,false,btn[i]);
 	}
@@ -200,8 +198,6 @@ function CreateSettingsMenu()
 		}
 		
 		btn[i] = new BentoUI_Button(btnFunc[i], _bw, btnH, settingsMenuText[i], this, _mainElement);
-		btn[i].sprtAlpha = 0.75;
-		btn[i].sprtSelectAlpha = 0.85;
 		if(i < 5)
 		{
 			btn[i].textAlignX = fa_left;
@@ -287,8 +283,6 @@ function CreateFileMenu()
 			}
 			
 			fileBtn[i] = new BentoUI_Button(backFunc, 56, 11, fileMenuText[i], this, _mainElement);
-			fileBtn[i].sprtAlpha = 0.75;
-			fileBtn[i].sprtSelectAlpha = 0.85;
 			fileBtn[i].hotKey = fileBtn[i].hotKey_cancel;
 			BentoSetOffset(0, 4, fileBtn[i]);
 			
@@ -469,8 +463,6 @@ function CreateCopyFileMenu()
 			}
 			
 			copyBtn[i] = new BentoUI_Button(cancelFunc, 56, 11, copyFileText[i], this, _mainElement);
-			copyBtn[i].sprtAlpha = 0.75;
-			copyBtn[i].sprtSelectAlpha = 0.85;
 			copyBtn[i].hotKey = copyBtn[i].hotKey_cancel;
 			BentoSetOffset(0, 4, copyBtn[i]);
 			
@@ -706,7 +698,7 @@ function DrawSaveFileButton()
 		width = bentoWidth,
 		height = bentoHeight,
 		alpha = image_alpha,
-		_text = getText();
+		_text = getText(0);
 	
 	var alph = 0.75,
 		btnFrame = 0,

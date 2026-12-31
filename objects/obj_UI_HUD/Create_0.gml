@@ -1,8 +1,5 @@
 /// @description 
 
-global.miniMapSizeX = 5;
-global.miniMapSizeY = 3;
-
 currentMap = global.rmMapArea;
 playerMapX = -1;
 playerMapY = -1;

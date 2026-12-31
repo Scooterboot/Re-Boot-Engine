@@ -2569,7 +2569,7 @@ enum DmgType
 	
 	_Length
 }
-enum DmgSubType_Beam
+enum DmgSubType_Beam // & Charge
 {
 	All,
 	
@@ -2583,7 +2583,7 @@ enum DmgSubType_Beam
 	
 	_Length
 }
-enum DmgSubType_Explosive
+enum DmgSubType_Explosive // & Splash
 {
 	All,
 	
@@ -2629,13 +2629,19 @@ function CalcDamageResist(_dmg, _dmgType, _dmgSubType)
 		return _dmg;
 	}
 	
-	var _dmgMult = 0;
+	var _maxMult = undefined;
 	for(var i = 1, len = array_length(dmgResist[_dmgType]); i < len; i++)
 	{
 		if(array_length(_dmgSubType) > i && _dmgSubType[i])
 		{
-			_dmgMult = max(_dmgMult, dmgResist[_dmgType][i]);
+			var _dmgResist = dmgResist[_dmgType][i];
+			_maxMult = max(_maxMult ?? _dmgResist, _dmgResist);
 		}
+	}
+	var _dmgMult = 1.0;
+	if(!is_undefined(_maxMult))
+	{
+		_dmgMult = _maxMult;
 	}
 	_dmgMult *= dmgResist[_dmgType][0];
 	

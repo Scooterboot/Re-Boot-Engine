@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_RotSprite_5xbrc",
+  "name":"shd_RotSprite_5xbrc",
+  "parent":{
+    "name":"Shaders",
+    "path":"folders/Shaders.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

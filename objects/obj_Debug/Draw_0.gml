@@ -396,8 +396,8 @@ if(debug == 1)
 	
 	with(obj_Camera)
 	{
-		var xx = x + (camWidth()/2),
-			yy = y + (camHeight()/2);
+		var xx = x + (self.camWidth()/2),
+			yy = y + (self.camHeight()/2);
 		
 		draw_set_color(c_white);
         draw_set_alpha(0.5);
@@ -406,7 +406,49 @@ if(debug == 1)
 		//draw_rectangle(scr_round(playerX),scr_round(playerY),scr_round(playerX)-1,scr_round(playerY)-1,true);
 		draw_rectangle_betterOutline(scr_round(xx-camLimit[CamLimit.Right]),scr_round(yy-camLimit[CamLimit.Bottom]),scr_round(xx+camLimit[CamLimit.Left]),scr_round(yy+camLimit[CamLimit.Top]));
 		draw_rectangle_betterOutline(scr_round(playerX),scr_round(playerY),scr_round(playerX),scr_round(playerY));
+		/*
+		draw_set_color(c_yellow);
+		draw_set_alpha(0.125);
 		
+		var _pX = obj_Player.x, _pY = obj_Player.y;
+		var _left = x, _top = y, _right = x + self.camWidth(), _bottom = y + self.camHeight();
+		
+		draw_primitive_begin(pr_linestrip);
+		draw_vertex(_left, yy);
+		draw_vertex(_pX, _top);
+		draw_vertex(_right, yy);
+		draw_vertex(_pX, _bottom);
+		draw_vertex(_left, yy);
+		draw_primitive_end();
+		
+		draw_primitive_begin(pr_linestrip);
+		draw_vertex(_left, _pY);
+		draw_vertex(xx, _top);
+		draw_vertex(_right, _pY);
+		draw_vertex(xx, _bottom);
+		draw_vertex(_left, _pY);
+		draw_primitive_end();
+		
+		draw_set_color(c_aqua);
+		_left = xx - self.camWidth_NonWide()/2; _right = xx + self.camWidth_NonWide()/2;
+		
+		draw_primitive_begin(pr_linestrip);
+		draw_vertex(_left, yy);
+		draw_vertex(_pX, _top);
+		draw_vertex(_right, yy);
+		draw_vertex(_pX, _bottom);
+		draw_vertex(_left, yy);
+		draw_primitive_end();
+		
+		draw_primitive_begin(pr_linestrip);
+		draw_vertex(_left, _pY);
+		draw_vertex(xx, _top);
+		draw_vertex(_right, _pY);
+		draw_vertex(xx, _bottom);
+		draw_vertex(_left, _pY);
+		draw_primitive_end();
+		*/
+		draw_set_color(c_white);
 		draw_set_alpha(1);
 	}
 }

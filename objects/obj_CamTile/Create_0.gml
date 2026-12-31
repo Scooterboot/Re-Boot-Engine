@@ -1,6 +1,7 @@
 /// @description Initialize
 
 active = true;
+diamondCollision = false;
 
 scrollList = ds_list_create();
 

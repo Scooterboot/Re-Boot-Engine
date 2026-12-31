@@ -188,17 +188,12 @@ function DrawMapTile(mapSprt_Revealed,sprtInd_Revealed, mapSprt_Station,sprtInd_
 }
 #endregion
 #region DrawMap
-function DrawMap(mapArea, drawX,drawY,drawWidth,drawHeight, mapX,mapY, isMinimap = false, baseAlpha = 0)
+function DrawMap(mapArea, drawX,drawY,drawWidth,drawHeight, mapX,mapY, isMinimap = false)
 {
 	if(mapArea != noone)
 	{
 		var _prevSci = gpu_get_scissor();
 		gpu_set_scissor(drawX,drawY,drawWidth,drawHeight);
-		
-		if(baseAlpha > 0)
-		{
-			draw_sprite_stretched_ext(sprt_HUD_MapBase,0,drawX-mapX,drawY-mapY,sprite_get_width(mapArea.sprt),sprite_get_height(mapArea.sprt),c_white,baseAlpha);
-		}
 		
 		if(surface_exists(mapArea.surf))
 		{

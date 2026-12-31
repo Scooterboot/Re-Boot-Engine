@@ -36,7 +36,7 @@ if(surface_exists(transSurf))
         }
     }
 	
-	draw_surface_ext(application_surface,0,0,1,1,0,c_white,1-alpha);
+	draw_surface_stretched_ext(application_surface,0,0,global.cameraWidth,global.cameraHeight,c_white,1-alpha);
     surface_reset_target();
 
 	gpu_set_blendenable(false);

@@ -49,7 +49,7 @@ if(screenFade > 0 && instance_exists(obj_Player) && (!instance_exists(obj_UI_Set
 			
 			if(global.rmMapArea != noone)
 			{
-				obj_Map.DrawMap(global.rmMapArea, 0,0,global.resWidth,global.resHeight, -scr_round(mx),-scr_round(my));
+				obj_Map.DrawMap(global.rmMapArea, 0,0,global.resWidth,global.resHeight, -mx,-my);
 			}
 			
 			var pX = mx + obj_Map.playerMapX * msSizeW + (msSizeW/2),
@@ -62,7 +62,7 @@ if(screenFade > 0 && instance_exists(obj_Player) && (!instance_exists(obj_UI_Set
 				pMapIconFrameCounter = 0;
 			}
 			
-			draw_sprite_ext(sprt_MapIcon_Player,pMapIconSeq[pMapIconFrame],scr_round(pX),scr_round(pY),1,1,0,c_white,1);
+			draw_sprite_ext(sprt_MapIcon_Player,pMapIconSeq[pMapIconFrame],pX,pY,1,1,0,c_white,1);
 		}
 		#endregion
 		#region Inventory Screen

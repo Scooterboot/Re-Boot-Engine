@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"BentoUI_Stepper",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"BentoUI_Stepper",
+  "parent":{
+    "name":"SettingsMenu",
+    "path":"folders/Scripts/UI/BentoStructs/SettingsMenu.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

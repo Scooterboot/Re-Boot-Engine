@@ -1,14 +1,7 @@
 function BentoUI_Button(_clickFunc = undefined, _width, _height, _rawText = [], _creatorUI, _parent = other) : BentoUI_Element(_width, _height, _rawText, _creatorUI, _parent) constructor
 {
-	if (is_undefined(_clickFunc))
-    {
-        _clickFunc = function()
-        {
-            show_debug_message($"Button {string_delete(string(ptr(self)), 1, 8)} clicked");
-        }
-    }
-	
-	func = method(self, _clickFunc);
+	var _func = _clickFunc ?? function() {};
+	func = method(self, _func);
 	
 	BentoSetButton(BENTO_BUTTON_ALWAYS);
 	
@@ -48,9 +41,9 @@ function BentoUI_Button(_clickFunc = undefined, _width, _height, _rawText = [], 
 	
 	sprt = sprt_UI_Button;
 	sprtInd = 1;
-	sprtAlpha = 1;
+	sprtAlpha = 0.75;
 	sprtSelectInd = 0;
-	sprtSelectAlpha = 1;
+	sprtSelectAlpha = 0.85;
 	
 	eventDraw = function()
 	{
@@ -75,6 +68,6 @@ function BentoUI_Button(_clickFunc = undefined, _width, _height, _rawText = [], 
 			draw_sprite_stretched_ext(sprt,_ind, _xx,_yy, _ww,_hh, c_white,_alph2);
 		}
 		
-		drawText(textColor);
+		drawText(,textColor);
 	}
 }

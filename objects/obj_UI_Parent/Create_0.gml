@@ -14,24 +14,27 @@ screenFadeRate = 0.075;
 
 cleanUp = true;
 
-function UpdateBentoEnviro(_environment)
+function UpdateBentoEnviro(_environment, _initialize = false)
 {
 	BentoSetMode(global.bentoInputMode, _environment);
 	
 	if (BentoUsingPointer(_environment) && instance_exists(obj_Mouse))
 	{
-		BentoInputPointer(obj_Mouse.PosX(), obj_Mouse.PosY(), InputMouseCheck(), _environment);
+		BentoInputPointer(obj_Mouse.PosX(), obj_Mouse.PosY(), (InputMouseCheck() && !_initialize), _environment);
 	}
 	else
 	{
 		var _dX = global.control[INPUT_VERB.MenuRight] - global.control[INPUT_VERB.MenuLeft],
 			_dY = global.control[INPUT_VERB.MenuDown] - global.control[INPUT_VERB.MenuUp];
-	    BentoInputNavigation(_dX, _dY, global.controlPressed[INPUT_VERB.MenuAccept], 0, _environment);
+	    BentoInputNavigation(_dX, _dY, (global.controlPressed[INPUT_VERB.MenuAccept] && !_initialize), 0, _environment);
 	}
 	
-	BentoInputHotkey(BENTO_HOTKEY_CANCEL, (global.controlPressed[INPUT_VERB.MenuCancel] || InputMousePressed(mb_right)), _environment);
-	BentoInputHotkey(BENTO_HOTKEY_SCROLL_UP, global.control[INPUT_VERB.MenuScrollUp], _environment);
-	BentoInputHotkey(BENTO_HOTKEY_SCROLL_DOWN, global.control[INPUT_VERB.MenuScrollDown], _environment);
+	if(!_initialize)
+	{
+		BentoInputHotkey(BENTO_HOTKEY_CANCEL, (global.controlPressed[INPUT_VERB.MenuCancel] || InputMousePressed(mb_right)), _environment);
+		BentoInputHotkey(BENTO_HOTKEY_SCROLL_UP, global.control[INPUT_VERB.MenuScrollUp], _environment);
+		BentoInputHotkey(BENTO_HOTKEY_SCROLL_DOWN, global.control[INPUT_VERB.MenuScrollDown], _environment);
+	}
 	
 	BentoEnvironmentUpdate(_environment, 0, 0, global.resWidth, global.resHeight);
 }

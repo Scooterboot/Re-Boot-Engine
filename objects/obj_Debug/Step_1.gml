@@ -107,22 +107,22 @@ if(extraView)
 {
 	var _eViewW = global.zoomResWidth/2,
 		_eViewH = global.zoomResHeight/2;
-	if(view_camera[1] == -1)
+	if(view_camera[debugExtraViewID] == -1)
 	{
-		view_camera[1] = camera_create_view(0,0,_eViewW,_eViewH);
+		view_camera[debugExtraViewID] = camera_create_view(0,0,_eViewW,_eViewH);
 	}
 	
-	view_visible[1] = true;
+	view_visible[debugExtraViewID] = true;
 	
-	view_set_xport(1,global.zoomResWidth-_eViewW);
-	view_set_yport(1,global.zoomResHeight-_eViewH);
-	view_set_wport(1,_eViewW);
-	view_set_hport(1,_eViewH);
-	camera_set_view_size(view_camera[1],room_width,room_height);
-	camera_set_view_pos(view_camera[1], 0, 0);
+	view_set_xport(debugExtraViewID,global.zoomResWidth-_eViewW);
+	view_set_yport(debugExtraViewID,global.zoomResHeight-_eViewH);
+	view_set_wport(debugExtraViewID,_eViewW);
+	view_set_hport(debugExtraViewID,_eViewH);
+	camera_set_view_size(view_camera[debugExtraViewID],room_width,room_height);
+	camera_set_view_pos(view_camera[debugExtraViewID], 0, 0);
 }
 else
 {
-	view_visible[1] = false;
-	camera_destroy(view_visible[1]);
+	view_visible[debugExtraViewID] = false;
+	camera_destroy(view_visible[debugExtraViewID]);
 }

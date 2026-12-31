@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"BentoUI_InvItemButton",
   "parent":{
-    "name":"BentoStructs",
-    "path":"folders/Scripts/UI/BentoStructs.yy",
+    "name":"PauseMenu",
+    "path":"folders/Scripts/UI/BentoStructs/PauseMenu.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

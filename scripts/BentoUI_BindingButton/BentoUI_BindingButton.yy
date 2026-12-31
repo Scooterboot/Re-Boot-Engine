@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"BentoUI_BindingButton",
   "parent":{
-    "name":"BentoStructs",
-    "path":"folders/Scripts/UI/BentoStructs.yy",
+    "name":"SettingsMenu",
+    "path":"folders/Scripts/UI/BentoStructs/SettingsMenu.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

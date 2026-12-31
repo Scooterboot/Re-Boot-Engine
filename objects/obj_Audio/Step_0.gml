@@ -73,7 +73,7 @@ if(global.musicVolume > 0)
 			{
 				audio_stop_sound(fanfare);
 			}
-			global.musCurrent.PauseSong();
+			global.musCurrent.HardPause();
 		}
 		else
 		{

@@ -2102,7 +2102,7 @@ if(global.pauseState == PauseState.None)
 				kickDir = move;
 			}
 			
-			if(cJump)
+			if(cJump && grapWJCounter <= 0)
 			{
 				if(kickDir != 0 && (rJump || bufferJump > 0))
 				{
@@ -5266,10 +5266,6 @@ if(global.pauseState == PauseState.None || (self.VisorSelected(Visor.XRay) && gl
 	#region Appearance Fanfare Anim & Save Anim
 	if(introAnimState == 0)
 	{
-		if(introAnimCounter == 0)
-		{
-			obj_Audio.playIntroFanfare = true;
-		}
 		introAnimCounter++;
 		if(introAnimCounter > 15)
 		{

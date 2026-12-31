@@ -36,12 +36,12 @@ if(screenFade > 0 && (!instance_exists(obj_UI_SettingsMenu_Parent) || !flag))
 		shader_set_uniform_f(shader_get_uniform(shd_PauseBlur,"texelSize"),texel_x,texel_y);
 		
 		gpu_set_blendenable(false);
-		draw_surface_ext(application_surface, 0,0, 1,1,0, c_white,1);
+		draw_surface_stretched_ext(application_surface, 0,0,ww,hh, c_white,1);
 		gpu_set_blendenable(true);
 		
 		shader_reset();
 		
-		draw_surface_ext(application_surface, 0,0, 1,1,0, c_white,1-screenFade);
+		draw_surface_stretched_ext(application_surface, 0,0,ww,hh, c_white,1-screenFade);
 		
 		surface_reset_target();
 		

@@ -89,7 +89,7 @@
 // Padding between the edge of an element and the edge of the clipping window. This will be applied
 // to the edges of elements that have been scrolled to (usually via hover when using a keyboard
 // or gamepad). This helps improve the visual presentation of the UI.
-#macro BENTO_SCROLL_TO_PADDING  10
+#macro BENTO_SCROLL_TO_PADDING  27//10
 
 
 

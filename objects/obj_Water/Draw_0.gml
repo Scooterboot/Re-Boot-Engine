@@ -10,7 +10,9 @@ var refSprt = sprt_WaterRefract;
 refractX = scr_wrap(refractX+refractXSpeed,-sprite_get_width(refSprt)/2,sprite_get_width(refSprt)/2);
 
 var camX = global.cameraX,
-	camY = global.cameraY;
+	camY = global.cameraY,
+	camW = global.cameraWidth,
+	camH = global.cameraHeight;
 var pos = self.SurfPos();
 var fAlpha = alpha*image_alpha;
 
@@ -42,7 +44,7 @@ if(surface_exists(finalSurface))
 	surface_set_target(finalSurface);
 	
 	gpu_set_blendenable(false);
-	draw_surface_ext(application_surface,camX-pos.X,camY-pos.Y,1,1,0,c_white,1);
+	draw_surface_stretched_ext(application_surface,camX-pos.X,camY-pos.Y,camW,camH,c_white,1);
 	gpu_set_blendenable(true);
 	
 	if(global.waterDistortion)
@@ -53,8 +55,8 @@ if(surface_exists(finalSurface))
 		var _x = -(camX-pos.X),
 			_y = -(camY-pos.Y);
 		var tex = surface_get_texture(application_surface),
-		sW = surface_get_width(application_surface),
-		sH = surface_get_height(application_surface);
+		sW = camW,
+		sH = camH;
 		
 		draw_primitive_begin_texture(pr_trianglestrip, tex);
 		

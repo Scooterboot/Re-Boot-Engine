@@ -33,8 +33,6 @@ var backFunc = function()
 	audio_play_sound(snd_MenuTick,0,false);
 }
 var backBtn = new BentoUI_Button(backFunc, 56, 11, "BACK", this, _bbtn);
-backBtn.sprtAlpha = 0.75;
-backBtn.sprtSelectAlpha = 0.85;
 backBtn.hotKey = backBtn.hotKey_cancel;
 
 _space = new BentoUI_Spacer(_mainList);

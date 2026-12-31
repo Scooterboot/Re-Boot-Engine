@@ -7,7 +7,9 @@ if(self._SurfWidth() < 1 || self._SurfHeight() + extraDistH < 1)
 }
 
 var camX = global.cameraX,
-	camY = global.cameraY;
+	camY = global.cameraY,
+	camW = global.cameraWidth,
+	camH = global.cameraHeight;
 var pos = self.SurfPos();
 var fAlpha = alpha*image_alpha;
 
@@ -56,7 +58,7 @@ if(surface_exists(finalSurface))
 	surface_set_target(finalSurface);
 	
 	gpu_set_blendenable(false);
-	draw_surface_ext(application_surface,camX-pos.X,camY-pos.Y + extraDistH,1,1,0,c_white,1);
+	draw_surface_stretched_ext(application_surface,camX-pos.X,camY-pos.Y + extraDistH,camW,camH,c_white,1);
 	gpu_set_blendenable(true);
 	
 	if(global.waterDistortion)
@@ -67,8 +69,8 @@ if(surface_exists(finalSurface))
 		var _x = -(camX-pos.X),
 			_y = -(camY-pos.Y)-extraDistH;
 		var tex = surface_get_texture(application_surface),
-		sW = surface_get_width(application_surface),
-		sH = surface_get_height(application_surface);
+		sW = camW,
+		sH = camH;
 		
 		draw_primitive_begin_texture(pr_trianglestrip, tex);
 		
@@ -107,7 +109,6 @@ if(surface_exists(finalSurface))
 	}
 	
 	bm_set(bm_add);
-	//draw_surface_ext(lavaSurface,-spriteW/2,extraDistH,1,1,0,c_white,fAlpha);
 	self.DrawDistortSurf(lavaSurface,-spriteW/2,extraDistH,fAlpha);
 	bm_reset();
 	

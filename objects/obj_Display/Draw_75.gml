@@ -4,8 +4,6 @@ var screenX = scr_round(global.screenX),
 	screenW = global.resWidth*screenScale,
 	screenH = global.resHeight*screenScale;
 
-//display_set_gui_maximize(1, 1, 0, 0);
-
 gpu_set_texfilter(false);
 draw_clear_alpha(c_black,0);
 
@@ -23,7 +21,7 @@ if(surface_exists(finalAppSurf))
 	gpu_set_blendenable(true);
 	
 	bm_set_UIBlend2();
-	draw_surface_ext(surfUI,0,0,screenScale,screenScale,0,c_white,1);
+	draw_surface_stretched_ext(surfUI,0,0,screenW,screenH,c_white,1);
 	bm_reset();
 	
 	surface_reset_target();

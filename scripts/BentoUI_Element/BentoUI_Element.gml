@@ -31,9 +31,9 @@ function BentoUI_Element(_width, _height, _rawText = [], _creatorUI, _parent = o
 		}
 		return text;
 	}
-	getText = function()
+	getText = function(n)
 	{
-		return _GetText()[0];
+		return _GetText()[n];
 	}
 	
 	enum UI_TextScribType
@@ -52,10 +52,10 @@ function BentoUI_Element(_width, _height, _rawText = [], _creatorUI, _parent = o
 	textOffsetY = 1;
 	textShadow = true;
 	
-	drawText = function(_color, _alignOffX = 4, _alignOffY = 2)
+	drawText = function(_textInd = 0, _color, _alignOffX = 4, _alignOffY = 2)
 	{
 		var _alph = image_alpha,
-			_text = getText();
+			_text = getText(_textInd);
 		
 		if(is_string(_text) && _text != "")
 		{

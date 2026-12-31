@@ -743,8 +743,6 @@ function CreateSettingsMenu()
 		var _bw = btnW;
 		
 		btn[i] = new BentoUI_Button(btnFunc[i], _bw, btnH, settingsMenuText[i], this, _mainElement);
-		btn[i].sprtAlpha = 0.75;
-		btn[i].sprtSelectAlpha = 0.85;
 		btn[i].textAlignX = fa_left;
 		if(i >= 5)
 		{

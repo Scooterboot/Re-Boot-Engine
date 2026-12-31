@@ -61,3 +61,4 @@ edgeText[Edge.Right] =	"Right";
 edgeText[Edge.Left] =	"Left";
 
 extraView = false;
+debugExtraViewID = 6;

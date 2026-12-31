@@ -36,7 +36,7 @@ if(isCharge)
 	damageType = DmgType.Charge;
 }
 damageSubType[DmgSubType_Beam.All] = true;
-damageSubType[DmgSubType_Beam.Power] = true;
+damageSubType[DmgSubType_Beam.Power] = (!isIce && !isWave && !isSpazer && !isPlasma);
 damageSubType[DmgSubType_Beam.Ice] = isIce;
 damageSubType[DmgSubType_Beam.Wave] = isWave;
 damageSubType[DmgSubType_Beam.Spazer] = isSpazer;

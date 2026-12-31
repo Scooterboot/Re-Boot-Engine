@@ -14,12 +14,10 @@ if(surface_exists(surf))
 	draw_clear_alpha(c_black,0);
 	
 	var texture = sprite_get_texture(sprite_index, image_index);
-	var shd = sh_better_scaling_5xbrc;
+	var shd = shd_RotSprite_5xbrc;
 	shader_set(shd);
 	shader_set_uniform_f(shader_get_uniform(shd, "texel_size"), texture_get_texel_width(texture), texture_get_texel_height(texture));
 	shader_set_uniform_f(shader_get_uniform(shd, "texture_size"), 1 / texture_get_texel_width(texture), 1 / texture_get_texel_height(texture));
-	shader_set_uniform_f(shader_get_uniform(shd, "color"), 1, 1, 1, 1);
-	shader_set_uniform_f(shader_get_uniform(shd, "color_to_make_transparent"), 0, 0, 0);
 	
 	draw_sprite_ext(sprite_index,image_index,surface_get_width(surf)/2,surface_get_height(surf)/2,rotScale,rotScale,0,c_white,1);
 	shader_reset();

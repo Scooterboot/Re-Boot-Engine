@@ -59,7 +59,7 @@ function scr_LoadGame()
 				var _vIndex = _map[? "visorIndex"];
 				visorIndex = !is_undefined(_vIndex) ? _vIndex : -1;
 			
-				instance_create_depth(x-(global.resWidth/2),y-(global.resHeight/2),0,obj_Camera);
+				instance_create_depth(x-(global.cameraWidth/2),y-(global.cameraHeight/2),0,obj_Camera);
 			}
 	
 			var _map_map = _list[| 1];
@@ -89,6 +89,8 @@ function scr_LoadGame()
 			ds_list_read(global.collectedItemList, _worldFlags_map[? "collectedItemList"]);
 			ds_list_clear(global.npcKillList);
 			ds_list_read(global.npcKillList, _worldFlags_map[? "npcKillList"]);
+			
+			obj_Audio.playIntroFanfare = true;
 	
 	
 			ds_map_destroy(_wrapper);
@@ -134,5 +136,7 @@ function scr_LoadGame()
 		ds_list_clear(global.openHatchList);
 		ds_list_clear(global.collectedItemList);
 		ds_list_clear(global.npcKillList);
+		
+		obj_Audio.playIntroFanfare = true;
 	}
 }

@@ -2,6 +2,7 @@ event_inherited();
 activeState = UI_ActiveState.Active;
 
 environment = BentoEnvironmentCreate("settings menu environment");
+self.UpdateBentoEnviro(environment, true);
 mainLayer = BentoLayerCreate("settings menu layer", environment);
 
 surf = noone;
