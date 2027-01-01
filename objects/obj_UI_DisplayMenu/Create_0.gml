@@ -35,6 +35,7 @@ var _first = undefined, _last = undefined;
 	}
 	var _btnText = ["WINDOWED", "BORDERLESS", "FULLSCREEN"];
 	var _btn = new BentoUI_Stepper(BentoRef(global, "windowMode"),0,2,,,,_btnFunc,_lW/2,11,_btnText,this,_pnl);
+	BentoSetNavigationEnable(false, true, _btn);
 	_first = _btn;
 	
 	_pnlText = "RESOLUTION SCALE";
@@ -56,6 +57,7 @@ var _first = undefined, _last = undefined;
 	}
 	_btnText = ["STRETCH", "x"];
 	_btn = new BentoUI_Stepper(BentoRef(global, "resScale"),0,global.maxResScale,,,,_btnFunc,_lW/2,11,_btnText,this,_pnl);
+	BentoSetNavigationEnable(false, true, _btn);
 	_btn.getText = method(_btn, function(n)
 	{
 		var _text = _GetText()[0];
@@ -90,6 +92,7 @@ var _first = undefined, _last = undefined;
 	}
 	_btnText = ["4:3", "16:9"];
 	_btn = new BentoUI_Stepper(BentoRef(global, "widescreenEnabled"),false,true,,,,_btnFunc,_lW/2,11,_btnText,this,_pnl);
+	BentoSetNavigationEnable(false, true, _btn);
 	
 	_pnlText = "V-SYNC";
 	_pnl = new BentoUI_SettingsOptPanel(undefined, 11,, _pnlText, this, _mainList);
@@ -101,6 +104,7 @@ var _first = undefined, _last = undefined;
 	}
 	_btnText = ["DISABLED", "ENABLED"];
 	_btn = new BentoUI_Stepper(BentoRef(global, "vsync"),false,true,,,,_btnFunc,_lW/2,11,_btnText,this,_pnl);
+	BentoSetNavigationEnable(false, true, _btn);
 
 #endregion
 
@@ -120,6 +124,7 @@ BentoLayoutSetSize(,8,_space);
 	}
 	_btnText = ["DISABLED", "ENABLED"];
 	_btn = new BentoUI_Stepper(BentoRef(global, "waterDistortion"),false,true,,,,_btnFunc,_lW/2,11,_btnText,this,_pnl);
+	BentoSetNavigationEnable(false, true, _btn);
 	
 	// will prolly add more
 
@@ -154,6 +159,7 @@ BentoLayoutSetSize(,8,_space);
 		}
 		_btnText = ["DISABLED", "ENABLED"];
 		_btn = new BentoUI_Stepper(BentoRef(global, _refs[i]),false,true,,,,_btnFunc,_lW/2,11,_btnText,this,_pnl);
+		BentoSetNavigationEnable(false, true, _btn);
 	}
 	
 	_pnlText = "HUD MINIMAP WIDTH";
@@ -164,9 +170,10 @@ BentoLayoutSetSize(,8,_space);
 	}
 	_btnText = [""];
 	_btn = new BentoUI_Stepper(BentoRef(global, "hud_MiniMapW"),3,11,2,false,,_btnFunc,_lW/2,11,_btnText,this,_pnl);
+	BentoSetNavigationEnable(false, true, _btn);
 	_btn.getText = method(_btn, function(n)
 	{
-		return string(n);
+		return string(n) + " SQUARES";
 	});
 	
 	_pnlText = "HUD MINIMAP HEIGHT";
@@ -177,9 +184,10 @@ BentoLayoutSetSize(,8,_space);
 	}
 	_btnText = [""];
 	_btn = new BentoUI_Stepper(BentoRef(global, "hud_MiniMapH"),3,11,2,false,,_btnFunc,_lW/2,11,_btnText,this,_pnl);
+	BentoSetNavigationEnable(false, true, _btn);
 	_btn.getText = method(_btn, function(n)
 	{
-		return string(n);
+		return string(n) + " SQUARES";
 	});
 	_last = _btn;
 
@@ -199,7 +207,7 @@ var backFunc = function()
 }
 var backBtn = new BentoUI_Button(backFunc, 56, 11, "BACK", this, _bbtn);
 backBtn.hotKey = backBtn.hotKey_cancel;
-BentoSetNavigationEnable(false,true,backBtn);
+BentoSetNavigationEnable(false, true, backBtn);
 BentoNavigationLinkY(_last,backBtn);
 BentoNavigationLinkY(backBtn,_first);
 

@@ -10,7 +10,6 @@ function BentoUI_Button(_clickFunc = undefined, _width, _height, _rawText = [], 
 	{
 		if(BentoHotkeyGetPress(BENTO_HOTKEY_CANCEL) && !BentoHotkeyGetHold(BENTO_HOTKEY_CANCEL))
 		{
-			BentoInputConsume();
 			return true;
 		}
 		return false;
@@ -28,7 +27,7 @@ function BentoUI_Button(_clickFunc = undefined, _width, _height, _rawText = [], 
 	{
 		if (BentoPrimaryGetClick() || hotKey())
 		{
-			if (is_callable(func) && (!BentoAnimGetPlaying() || ignoreAnim))
+			if(!BentoAnimGetPlaying() || ignoreAnim)
 			{
 				func();
 			}

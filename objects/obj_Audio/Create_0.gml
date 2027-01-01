@@ -1,10 +1,28 @@
 /// @description Initialize
 
-ini_open("settings.ini");
-	global.musicVolume = ini_read_real("Audio", "music", 75);
-	global.soundVolume = ini_read_real("Audio", "sound", 75);
-	global.ambianceVolume = ini_read_real("Audio", "ambiance", 75);
-ini_close();
+global.saveSettings_Audio = function()
+{
+	ini_open("config/audio.ini");
+		
+		var _sect = "Volume";
+		ini_write_real(_sect, "musicVolume", global.musicVolume);
+		ini_write_real(_sect, "soundVolume", global.soundVolume);
+		ini_write_real(_sect, "ambianceVolume", global.ambianceVolume);
+		
+	ini_close();
+}
+global.loadSettings_Audio = function()
+{
+	ini_open("config/audio.ini");
+		
+		var _sect = "Volume";
+		global.musicVolume = ini_read_real(_sect, "musicVolume", 75);
+		global.soundVolume = ini_read_real(_sect, "soundVolume", 75);
+		global.ambianceVolume = ini_read_real(_sect, "ambianceVolume", 75);
+		
+	ini_close();
+}
+global.loadSettings_Audio();
 
 audio_group_load(audio_music);
 audio_group_load(audio_sound);

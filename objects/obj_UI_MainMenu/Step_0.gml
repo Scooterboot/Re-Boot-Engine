@@ -10,7 +10,7 @@ if(room == rm_MainMenu)
 	{
 		environment = BentoEnvironmentCreate(mainMenuEnviro);
 	}
-	if(BentoEnvironmentExists(environment) && (!instance_exists(obj_UI_SettingsMenu_Parent) || obj_UI_SettingsMenu_Parent.screenFade < 1))
+	if(BentoEnvironmentExists(environment) && (!instance_exists(obj_UI_SettingsMenu_Parent) || obj_UI_SettingsMenu_Parent.activeState != UI_ActiveState.Active))
 	{
 		activeState = UI_ActiveState.Active;
 		

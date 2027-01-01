@@ -22,7 +22,7 @@ function __BentoSetHoverFromPointer(_mouseX, _mouseY)
     var _i = 0;
     repeat(_hoverableCount)
     {
-        var _result = _hoverableOrder[_i](_mouseX, _mouseY, _holdElement);
+        var _result = is_callable(_hoverableOrder[_i]) ? _hoverableOrder[_i](_mouseX, _mouseY, _holdElement) : undefined;
         if (_result != undefined)
         {
             __BentoSetHover(_result, true);

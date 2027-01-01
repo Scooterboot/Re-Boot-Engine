@@ -1,4 +1,4 @@
-function BentoUI_Stepper(_reference, _valueMin, _valueMax, _valueStep = 1, _loop = true, _useFocus = false, _clickFunc = undefined, _width, _height, _rawText = [], _creatorUI, _parent = other) : BentoUI_Element(_width, _height, _rawText, _creatorUI, _parent) constructor
+function BentoUI_Stepper(_reference, _valueMin, _valueMax, _valueStep = 1, _loop = true, _useFocus = true, _clickFunc = undefined, _width, _height, _rawText = [], _creatorUI, _parent = other) : BentoUI_Element(_width, _height, _rawText, _creatorUI, _parent) constructor
 {
 	var _cfunc = _clickFunc ?? function(_dir) {};
 	clickFunc = method(self, _cfunc);
@@ -54,7 +54,8 @@ function BentoUI_Stepper(_reference, _valueMin, _valueMax, _valueStep = 1, _loop
 		
 		if(BentoUsingPointer(creatorUI.environment))
 		{
-			if (BentoPrimaryGetClick() && canClick)
+			if(BentoGetFocused()) { BentoFocusClose(); }
+			if(BentoPrimaryGetClick() && canClick)
 			{
 				_dir = sign(BentoCursorGetX() - 0.5*(bentoLeft + bentoRight));
 				if (_dir == 0)
@@ -67,20 +68,22 @@ function BentoUI_Stepper(_reference, _valueMin, _valueMax, _valueStep = 1, _loop
 		{
 			if(useFocus)
 			{
-				if (BentoPrimaryGetClick())
+				if(BentoPrimaryGetClick() && canClick)
 				{
 					BentoFocusToggle(BENTO_FOCUS_POINTER_CANCEL_ALWAYS);
+					onSelect();
 				}
 				
-				if (BentoHotkeyGetPress(BENTO_HOTKEY_CANCEL))
+				if(BentoGetFocused() && BentoHotkeyGetPress(BENTO_HOTKEY_CANCEL) && !BentoHotkeyGetHold(BENTO_HOTKEY_CANCEL))
 				{
 					BentoFocusClose();
+					onSelect();
 				}
 			}
 			
-			if(!useFocus || BentoFocusGetType() != BENTO_FOCUS_NONE)
+			if(!useFocus || BentoGetFocused())
 			{
-				if(BentoCursorGetHover())
+				if(BentoCursorGetHover() && canClick)
 				{
 					_dir = sign(BentoCursorGetDX());
 				}
@@ -104,6 +107,7 @@ function BentoUI_Stepper(_reference, _valueMin, _valueMax, _valueStep = 1, _loop
 	sprtAlpha = 0.75;
 	sprtSelectInd = 0;
 	sprtSelectAlpha = 0.85;
+	arrowSpace = 2;
 	
 	eventDraw = function()
 	{
@@ -130,13 +134,27 @@ function BentoUI_Stepper(_reference, _valueMin, _valueMax, _valueStep = 1, _loop
 		}
 		
 		var _value = BentoRefGet(reference, valueMin);
-		drawText(_value, textColor);
+		var _text = drawText(_value, textColor);
 		
-		if((!useFocus && _hover) || (useFocus && BentoGetFocused()))
+		if(_hover && (!useFocus || (useFocus && BentoGetFocused()) || BentoUsingPointer(creatorUI.environment)))
 		{
-			var _cy = floor(_y + bentoHeight/2);
-			draw_sprite_ext(sprt_UI_Arrow,0, _x + bentoWidth - 8,_cy, 1,1,0, c_white,_alph);
-			draw_sprite_ext(sprt_UI_Arrow,0, _x + 8,_cy, -1,1,0, c_white,_alph);
+			var _cx = floor(_x + bentoWidth/2),
+				_cy = floor(_y + bentoHeight/2);
+			var _textW = 0;
+			if(textScribbleType == UI_TextScribType.None)
+			{
+				_textW = string_width(_text);
+			}
+			else if(textScribbleType == UI_TextScribType.ScribJr)
+			{
+				_textW = _text.GetWidth();
+			}
+			else if(textScribbleType == UI_TextScribType.ScribDeluxe)
+			{
+				_textW = _text.get_width();
+			}
+			draw_sprite_ext(sprt_UI_Arrow, 0, _cx - scr_round(_textW/2) - arrowSpace, _cy, -1,1,0,c_white,_alph);
+			draw_sprite_ext(sprt_UI_Arrow, 0, _cx + scr_round(_textW/2) + arrowSpace, _cy, 1,1,0,c_white,_alph);
 		}
 	}
 }

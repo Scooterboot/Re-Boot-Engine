@@ -85,6 +85,8 @@ function BentoUI_Element(_width, _height, _rawText = [], _creatorUI, _parent = o
 				}
 				draw_set_alpha(1);
 				draw_set_colour(c_white);
+				
+				return _text;
 			}
 			else if(textScribbleType == UI_TextScribType.ScribJr)
 			{
@@ -98,6 +100,8 @@ function BentoUI_Element(_width, _height, _rawText = [], _creatorUI, _parent = o
 				{
 					_scribJr.Draw(_x, _y, _color, _alph);
 				}
+				
+				return _scribJr;
 			}
 			else if(textScribbleType == UI_TextScribType.ScribDeluxe)
 			{
@@ -113,7 +117,10 @@ function BentoUI_Element(_width, _height, _rawText = [], _creatorUI, _parent = o
 				{
 					_scrib.blend(_color,_alph).draw(_x, _y);
 				}
+				
+				return _scrib;
 			}
 		}
+		return "";
 	}
 }
